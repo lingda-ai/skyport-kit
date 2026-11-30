@@ -5,7 +5,8 @@
   "author": "LingDaAi (lingda-ai)",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/lingda-ai/dsh-plugin-tower.git"
+    "url": "git+https://github.com/lingda-ai/skyport-kit.git",
+    "directory": "packages/tower"
   },
   "homepage": "https://gitee.com/linzhengtong/dsh-plugin-tower#readme",
   "bugs": {

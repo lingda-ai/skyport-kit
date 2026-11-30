@@ -16,7 +16,8 @@
   "homepage": "https://gitee.com/linzhengtong/dsh-plugin-ledger#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/lingda-ai/dsh-plugin-ledger.git"
+    "url": "git+https://github.com/lingda-ai/skyport-kit.git",
+    "directory": "packages/ledger"
   },
   "bugs": {
     "url": "https://gitee.com/linzhengtong/dsh-plugin-ledger/issues"

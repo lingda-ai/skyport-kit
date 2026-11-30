@@ -18,7 +18,8 @@
   "homepage": "https://gitee.com/linzhengtong/dsh-plugin-replay#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/lingda-ai/dsh-plugin-replay.git"
+    "url": "git+https://github.com/lingda-ai/skyport-kit.git",
+    "directory": "packages/replay"
   },
   "bugs": {
     "url": "https://gitee.com/linzhengtong/dsh-plugin-replay/issues"

@@ -16,7 +16,8 @@
   "author": "LingDaAi",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/lingda-ai/dsh-plugin-vault.git"
+    "url": "git+https://github.com/lingda-ai/skyport-kit.git",
+    "directory": "packages/vault"
   },
   "homepage": "https://gitee.com/linzhengtong/dsh-plugin-vault#readme",
   "bugs": {
