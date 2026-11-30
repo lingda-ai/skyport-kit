@@ -1,0 +1,79 @@
+{
+  "name": "@lingda-ai/dsh-plugin-replay",
+  "version": "0.1.4",
+  "license": "Apache-2.0",
+  "type": "module",
+  "description": "黑匣子：DSH 会话回放。把一次会话还原成时间轴上的每一步——做了什么、花了多少、成没成——并给出按工具与模型的花钱热点。只记结构不记内容，默认全本地，零运行时依赖。",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "replay",
+    "session-replay",
+    "observability",
+    "trace",
+    "cost"
+  ],
+  "author": "LingDaAi",
+  "homepage": "https://gitee.com/linzhengtong/dsh-plugin-replay#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lingda-ai/dsh-plugin-replay.git"
+  },
+  "bugs": {
+    "url": "https://gitee.com/linzhengtong/dsh-plugin-replay/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./lib/client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "docs/*.md"
+  ],
+  "engines": {
+    "node": ">=22.6"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-sidebar-right"
+      ]
+    },
+    "catalog": {
+      "category": "other",
+      "summary": {
+        "en": "Blackbox: session replay for DeepSeek Harness. Rebuilds a session as a step-by-step timeline — what ran, what it cost, whether it failed — plus cost hotspots by tool and model. Structure only, never conversation content; local by default.",
+        "zh": "黑匣子：DSH 会话回放。把一次会话还原成逐步时间轴——做了什么、花了多少、成没成，并给出按工具与模型的花钱热点。只记结构不记内容，默认全本地。"
+      },
+      "capabilities": [
+        "session",
+        "fs",
+        "local-endpoint",
+        "dsh-client-ui-sidebar-right"
+      ]
+    }
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "check": "node scripts/check-listing.mjs",
+    "prepublishOnly": "node scripts/check-listing.mjs --strict",
+    "verify": "node scripts/verify-real-host.mjs"
+  }
+}
