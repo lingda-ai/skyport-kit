@@ -1,0 +1,14 @@
+{
+  "name": "skyport-kit",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "description": "空港套件 Skyport Kit —— DSH 机器侧单机面板集合（塔台/黑匣子/航油/机库/账本 + 空港壳）",
+  "repository": { "type": "git", "url": "git+https://github.com/lingda-ai/skyport-kit.git" },
+  "scripts": {
+    "test": "pnpm -r --if-present test",
+    "build": "pnpm -r --if-present run build:client"
+  },
+  "engines": { "node": ">=22.6" },
+  "devDependencies": { "@changesets/cli": "^2.27.9" }
+}
