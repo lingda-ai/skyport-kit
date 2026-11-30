@@ -1,0 +1,7 @@
+# @lingda-ai/dsh-plugin-skyport —— 空港总览
+#
+# 一个 insert 行即可挂载。它只读消费 replay / quota / vault 三个服务，
+# 缺哪个就显示未安装，不影响宿主启动。
+- insert:
+    - id: lingda-skyport
+      name: '@lingda-ai/dsh-plugin-skyport'
