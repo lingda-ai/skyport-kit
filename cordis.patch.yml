@@ -1,0 +1,7 @@
+# @lingda-ai/dsh-plugin-replay —— 黑匣子：会话回放
+#
+# 一个 insert 行即可挂载。Host 半订阅 session/event 落盘 span/sum，
+# 并提供 /dsh-ops/api 只读查询；Client 半在右侧栏注册 replay.blackbox tab。
+- insert:
+    - id: lingda-replay
+      name: '@lingda-ai/dsh-plugin-replay'
