@@ -758,33 +758,17 @@ window.__ModuleLoader__.load({
 
     /** 界面语言：宿主 locale 优先，取不到看浏览器。只有 zh / en 两档。 */
     function detectLocale(ctx) {
-      const locale = getService(ctx, 'locale')
       let id = ''
       try {
-        const snapshot = typeof locale?.getLocale === 'function' ? locale.getLocale() : null
-        if (typeof snapshot === 'string') id = snapshot
-        else if (snapshot) id = String(snapshot.id || snapshot.locale || snapshot.language || '')
-      } catch {
-        id = ''
-      }
-      if (id.length === 0) {
-        try {
-          id = window.navigator.language || ''
-        } catch {
-          id = ''
+        for (const key of ['dsh.locale', 'dsh-locale', 'locale']) {
+          const value = localStorage.getItem(key)
+          if (value) { id = value; break }
         }
-      }
+      } catch { id = '' }
+      // 套件文案默认中文：宿主 UI 的 lang / navigator.language 不再决定面板语言，
+      // 否则英文系统上会出现"英文标签 + 中文正文"的混排。需要英文时显式设置 localStorage 的 dsh.locale=en。
       return /^en/i.test(id) ? 'en' : 'zh'
     }
-
-    /**
-     * 右栏挂载契约（与塔台 0.12 在线上跑通的那一套一致）：
-     *   1. sidebarRightTabs.register —— 登记 tab 类型（标题、优先级、引导）
-     *   2. slots.inject(name, () => slots.register({name, key}, Comp)) —— 正文与标题 seat
-     *
-     * 第 2 步的 inject 不能省：直接 register 只是"提供组件"，
-     * 没有 inject 就没有座位，面板不会出现。这是 0.1.1 面板没验证过的坑。
-     */
     function apply(ctx) {
       if (!ctx) return
       T = DICT[detectLocale(ctx)] || DICT.zh

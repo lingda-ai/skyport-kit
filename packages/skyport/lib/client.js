@@ -91,23 +91,22 @@ window.__ModuleLoader__.load({
     }
 
     function detectLocale(ctx) {
-      const locale = getService(ctx, 'locale')
       let id = ''
       try {
-        const snapshot = typeof locale?.getLocale === 'function' ? locale.getLocale() : null
-        if (typeof snapshot === 'string') id = snapshot
-        else if (snapshot) id = String(snapshot.id || snapshot.locale || snapshot.language || '')
-      } catch {
-        id = ''
-      }
-      if (id.length === 0) {
-        try {
-          id = window.navigator.language || ''
-        } catch {
-          id = ''
+        for (const key of ['dsh.locale', 'dsh-locale', 'locale']) {
+          const value = localStorage.getItem(key)
+          if (value) { id = value; break }
         }
-      }
+      } catch { id = '' }
+      // 套件文案默认中文：宿主 UI 的 lang / navigator.language 不再决定面板语言，
+      // 否则英文系统上会出现"英文标签 + 中文正文"的混排。需要英文时显式设置 localStorage 的 dsh.locale=en。
       return /^en/i.test(id) ? 'en' : 'zh'
+    }
+    // 备份 id 是 20261129-230801 这种机器时间戳，界面上换成 11/29 23:08
+    function stampLabel(id) {
+      const m = /^(\d{4})(\d{2})(\d{2})-([\d]{2})(\d{2})/.exec(String(id || ''))
+      if (!m) return String(id || '')
+      return `${m[2]}/${m[3]} ${m[4]}:${m[5]}`
     }
 
     function money(amount, currency) {
@@ -120,7 +119,11 @@ window.__ModuleLoader__.load({
 
     function pct(ratio) {
       if (typeof ratio !== 'number' || !Number.isFinite(ratio)) return '—'
-      return (ratio * 100).toFixed(ratio < 0.1 ? 1 : 0) + '%'
+      const value = ratio * 100
+      // 0 就写 0%，别写 0.0%；小于 1% 时才保留一位，避免"看起来像没数据"
+      if (value < 0.05) return '0%'
+      if (value < 10) return value.toFixed(1) + '%'
+      return Math.round(value) + '%'
     }
 
     function fillOf(ratio) {
@@ -141,8 +144,9 @@ window.__ModuleLoader__.load({
     function Card(props) {
       return h('div', {
         style: {
-          flex: '1 1 0', minWidth: 0, background: '#fff', border: '1px solid #e9edf3',
-          borderRadius: 10, padding: '9px 10px',
+          display: 'flex', flexDirection: 'column', minWidth: 0, minHeight: 68,
+          background: '#fff', border: '1px solid #e9edf3',
+          borderRadius: 10, padding: '10px 11px',
         },
       },
       h('div', { style: { fontSize: 10.5, color: C.t3, marginBottom: 4, whiteSpace: 'nowrap' } }, props.label),
@@ -153,8 +157,8 @@ window.__ModuleLoader__.load({
         },
       }, props.value),
       props.hint
-        ? h('div', { style: { marginTop: 3, fontSize: 10, color: C.t4, lineHeight: 1.4 } }, props.hint)
-        : null)
+        ? h('div', { style: { marginTop: 'auto', paddingTop: 4, fontSize: 10, color: C.t4, lineHeight: 1.45 } }, props.hint)
+        : h('div', { style: { marginTop: 'auto' } }))
     }
 
     function Panel() {
@@ -252,7 +256,7 @@ window.__ModuleLoader__.load({
           h('div', { style: { fontSize: 12.5, lineHeight: 1.6, color: C.t1 } }, headline),
           bar),
 
-        h('div', { style: { display: 'flex', gap: 8, padding: '10px 14px 0' } },
+        h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 8, padding: '10px 14px 0' } },
           h(Card, {
             label: T.todayCost,
             value: recorder.ok ? money(recorder.todayAmount, recorder.todayCurrency) : '—',
@@ -265,7 +269,7 @@ window.__ModuleLoader__.load({
             hint: fuelHint,
           })),
 
-        h('div', { style: { display: 'flex', gap: 8, padding: '8px 14px 0' } },
+        h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 8, padding: '8px 14px 0' } },
           h(Card, {
             label: T.sessions,
             value: recorder.ok ? String(recorder.todaySessions) : T.notInstalled,
@@ -277,7 +281,7 @@ window.__ModuleLoader__.load({
             label: T.backups,
             value: hangar.ok ? String(hangar.count) : T.notInstalled,
             hint: hangar.ok
-              ? (hangar.latest ? T.latestBackup.replace('{id}', hangar.latest.id) : T.noBackup)
+              ? (hangar.latest ? T.latestBackup.replace('{id}', stampLabel(hangar.latest.id)) : T.noBackup)
               : null,
           })),
 
@@ -309,7 +313,16 @@ window.__ModuleLoader__.load({
             style: { display: 'flex', gap: 8, padding: '5px 0', alignItems: 'baseline', opacity: installed ? 1 : 0.55 },
           },
           h('span', { style: { flex: 1, minWidth: 0, fontSize: 11.5, color: C.t2 } }, label),
-          h('span', { style: { fontSize: 10, color: installed ? C.green : C.t4 } }, installed ? '●' : T.notInstalled))),
+          h('span', {
+            style: { display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 10, color: installed ? C.green : C.t4, whiteSpace: 'nowrap' },
+          },
+          h('span', {
+            style: {
+              width: 6, height: 6, borderRadius: 999,
+              background: installed ? C.green : '#d5dbe4',
+            },
+          }),
+          installed ? '在线' : T.notInstalled))),
           h('div', { style: { marginTop: 6, fontSize: 10.5, color: C.t4 } }, T.entryHint)))
     }
 

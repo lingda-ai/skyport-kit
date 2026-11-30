@@ -154,10 +154,10 @@ test('没有宿主服务时 apply 不抛（降级而不是崩）', () => {
   assert.doesNotThrow(() => apply({ get: (name) => (name === 'sidebarRightTabs' ? { register: () => () => {} } : null) }))
 })
 
-test('语言按宿主 locale 切换，英文机器给英文', () => {
+test('默认中文；只有显式写 dsh.locale=en 才切英文', () => {
   const definition = load()
   const { __test } = definition.factory((name) => (name === 'react' ? fakeReact : null))
-  assert.equal(__test.detectLocale({ get: () => ({ getLocale: () => 'en-US' }) }), 'en')
+  assert.equal(__test.detectLocale({ get: () => ({ getLocale: () => 'en-US' }) }), 'zh', '宿主英文不再把面板拉到英文')
   assert.equal(__test.detectLocale({ get: () => ({ getLocale: () => ({ id: 'zh-CN' }) }) }), 'zh')
   assert.equal(__test.detectLocale({}), 'zh')
   assert.equal(__test.DICT.en.title, 'Black Box')

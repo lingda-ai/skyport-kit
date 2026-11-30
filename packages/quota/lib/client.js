@@ -111,31 +111,24 @@ window.__ModuleLoader__.load({
     }
 
     function detectLocale(ctx) {
-      const locale = getService(ctx, 'locale')
       let id = ''
       try {
-        const snapshot = typeof locale?.getLocale === 'function' ? locale.getLocale() : null
-        if (typeof snapshot === 'string') id = snapshot
-        else if (snapshot) id = String(snapshot.id || snapshot.locale || snapshot.language || '')
-      } catch {
-        id = ''
-      }
-      if (id.length === 0) {
-        try {
-          id = window.navigator.language || ''
-        } catch {
-          id = ''
+        for (const key of ['dsh.locale', 'dsh-locale', 'locale']) {
+          const value = localStorage.getItem(key)
+          if (value) { id = value; break }
         }
-      }
+      } catch { id = '' }
+      // 套件文案默认中文：宿主 UI 的 lang / navigator.language 不再决定面板语言，
+      // 否则英文系统上会出现"英文标签 + 中文正文"的混排。需要英文时显式设置 localStorage 的 dsh.locale=en。
       return /^en/i.test(id) ? 'en' : 'zh'
     }
-
-    // #region 格式化
     function money(amount, currency) {
       if (!Number.isFinite(amount)) return null
       const symbol = currency === 'CNY' ? '¥' : currency === 'USD' ? '$' : ''
       const abs = Math.abs(amount)
-      // 预算这种整数不该显示成 ¥20.0：要么 ¥20.00，要么不带小数
+      // 预算这种整数不该显示成 ¥20.0：要么 ¥20.00，要么不带小数；
+      // 0 也不要写成 ¥0.0000，那是"没数据"的观感而不是"没花钱"
+      if (abs === 0) return symbol + '0.00'
       const digits = abs >= 100 ? 0 : abs >= 1 ? 2 : 4
       return symbol + amount.toFixed(digits)
     }

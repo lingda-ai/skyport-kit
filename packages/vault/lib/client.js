@@ -87,25 +87,17 @@ window.__ModuleLoader__.load({
     }
 
     function detectLocale(ctx) {
-      const locale = getService(ctx, 'locale')
       let id = ''
       try {
-        const snapshot = typeof locale?.getLocale === 'function' ? locale.getLocale() : null
-        if (typeof snapshot === 'string') id = snapshot
-        else if (snapshot) id = String(snapshot.id || snapshot.locale || snapshot.language || '')
-      } catch {
-        id = ''
-      }
-      if (id.length === 0) {
-        try {
-          id = window.navigator.language || ''
-        } catch {
-          id = ''
+        for (const key of ['dsh.locale', 'dsh-locale', 'locale']) {
+          const value = localStorage.getItem(key)
+          if (value) { id = value; break }
         }
-      }
+      } catch { id = '' }
+      // 套件文案默认中文：宿主 UI 的 lang / navigator.language 不再决定面板语言，
+      // 否则英文系统上会出现"英文标签 + 中文正文"的混排。需要英文时显式设置 localStorage 的 dsh.locale=en。
       return /^en/i.test(id) ? 'en' : 'zh'
     }
-
     function clockOf(at) {
       if (!Number.isFinite(at)) return '—'
       const d = new Date(at)

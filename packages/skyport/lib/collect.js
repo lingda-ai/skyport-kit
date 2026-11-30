@@ -21,7 +21,10 @@ function money(amount, currency = 'CNY') {
 
 function pct(ratio) {
   if (!isNum(ratio)) return '—'
-  return `${(ratio * 100).toFixed(ratio < 0.1 ? 1 : 0)}%`
+  const value = ratio * 100
+  if (value < 0.05) return '0%'
+  if (value < 10) return `${value.toFixed(1)}%`
+  return `${Math.round(value)}%`
 }
 
 /** 黑匣子：会话列表里最近几条 + 今日合计（按会话起点落在今天判断）。 */

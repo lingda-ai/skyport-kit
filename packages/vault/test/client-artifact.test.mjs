@@ -65,7 +65,7 @@ test('两本字典键一致，且中英标题各自正确', () => {
   assert.deepEqual(Object.keys(__test.DICT.zh).sort(), Object.keys(__test.DICT.en).sort())
   assert.equal(__test.DICT.zh.title, '机库')
   assert.equal(__test.DICT.en.title, 'Hangar')
-  assert.equal(__test.detectLocale({ get: () => ({ getLocale: () => 'en-US' }) }), 'en')
+  assert.equal(__test.detectLocale({ get: () => ({ getLocale: () => 'en-US' }) }), 'zh', '宿主英文不再把面板拉到英文')
   assert.equal(__test.detectLocale({}), 'zh')
 })
 
@@ -124,10 +124,23 @@ test('两个座位都挂上：面板本体与 tab 标题', () => {
   assert.ok(calls.slots.every((seat) => seat.key === '@lingda-ai/dsh-plugin-vault'))
 })
 
-test('英文环境下面板标题跟着切', () => {
+test('英文宿主不再把面板标题拉成英文（默认中文）', () => {
   const { ctx, calls } = fakeCtx('en-US')
   load().factory((name) => (name === 'react' ? fakeReact : null)).apply(ctx)
-  assert.equal(calls.register[0].title(), 'Hangar')
+  assert.equal(calls.register[0].title(), '机库')
+})
+
+test('显式 dsh.locale=en 时标题才切英文', () => {
+  const previous = globalThis.localStorage
+  globalThis.localStorage = { getItem: (key) => (key === 'dsh.locale' ? 'en' : null) }
+  try {
+    const { ctx, calls } = fakeCtx('zh-CN')
+    load().factory((name) => (name === 'react' ? fakeReact : null)).apply(ctx)
+    assert.equal(calls.register[0].title(), 'Hangar')
+  } finally {
+    if (previous === undefined) delete globalThis.localStorage
+    else globalThis.localStorage = previous
+  }
 })
 
 test('没有 sidebarRightTabs 时不抛（tui / acp profile）', () => {

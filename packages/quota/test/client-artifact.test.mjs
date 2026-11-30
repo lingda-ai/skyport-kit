@@ -80,10 +80,10 @@ test('进度条颜色分档：正常 / 提醒 / 超支', () => {
   assert.equal(__test.fillOf(1.1), '#b4453c')
 })
 
-test('语言按宿主 locale 切换，两本字典键一致', () => {
+test('面板默认中文（不被宿主 en 拉走），两本字典键一致', () => {
   const definition = load()
   const { __test } = definition.factory((name) => (name === 'react' ? fakeReact : null))
-  assert.equal(__test.detectLocale({ get: () => ({ getLocale: () => 'en-US' }) }), 'en')
+  assert.equal(__test.detectLocale({ get: () => ({ getLocale: () => 'en-US' }) }), 'zh', '宿主英文不再把面板拉到英文')
   assert.equal(__test.detectLocale({}), 'zh')
   assert.equal(__test.DICT.en.title, 'Fuel')
   assert.deepEqual(Object.keys(__test.DICT.zh).sort(), Object.keys(__test.DICT.en).sort())
@@ -152,10 +152,10 @@ test('没有宿主服务时 apply 不抛（降级而不是崩）', () => {
   assert.doesNotThrow(() => apply({ get: (name) => (name === 'sidebarRightTabs' ? { register: () => () => {} } : null) }))
 })
 
-test('语言按宿主 locale 切换，英文机器给英文', () => {
+test('默认中文；只有显式写 dsh.locale=en 才切英文', () => {
   const definition = load()
   const { __test } = definition.factory((name) => (name === 'react' ? fakeReact : null))
-  assert.equal(__test.detectLocale({ get: () => ({ getLocale: () => 'en-US' }) }), 'en')
+  assert.equal(__test.detectLocale({ get: () => ({ getLocale: () => 'en-US' }) }), 'zh', '宿主英文不再把面板拉到英文')
   assert.equal(__test.detectLocale({ get: () => ({ getLocale: () => ({ id: 'zh-CN' }) }) }), 'zh')
   assert.equal(__test.detectLocale({}), 'zh')
   assert.equal(__test.DICT.en.title, 'Fuel')
