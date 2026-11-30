@@ -1,0 +1,44 @@
+/**
+ * 跨包契约测试 —— 合仓的唯一硬收益。
+ *
+ * 这些断言在分仓时代做不到：改 replay 的 provide 键，CI 里没人替 skyport 报错，
+ * 于是真机上把"已安装"读成"未安装"（0.1.0 就是这么坏的）。
+ */
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { join, dirname } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..')
+const read = (rel) => readFileSync(join(root, rel), 'utf8')
+
+test('replay 对外 provide 的键与 skyport 的读取方式一致', () => {
+    const replay = read('packages/replay/index.js')
+    // replay 必须同时给出 list（= listSessions），这是 skyport 直连的名字
+    assert.match(replay, /list:\s*store\.listSessions/, 'replay 的 provide 载荷里缺少 list 键')
+
+    const skyport = read('packages/skyport/lib/collect.js')
+    // skyport 必须两种命名都认，且以 list 为准
+    assert.match(skyport, /typeof replay\.list === 'function'/, 'skyport 没有兼容 replay.list')
+    assert.match(skyport, /typeof replay\.listSessions === 'function'/, 'skyport 丢了 listSessions 兼容分支')
+})
+
+test('每个包都带合规 LICENSE，且 license 字段一致', async () => {
+    const pkgs = ['tower', 'ledger', 'replay', 'quota', 'vault', 'skyport']
+    for (const p of pkgs) {
+        const pkg = JSON.parse(read(`packages/${p}/package.json`))
+        assert.equal(pkg.license, 'Apache-2.0', `${p} 的 license 字段不是 Apache-2.0`)
+        const license = read(`packages/${p}/LICENSE`)
+        assert.match(license, /END OF TERMS AND CONDITIONS/, `${p} 的 LICENSE 不是 Apache-2.0 全文`)
+    }
+})
+
+test('包名与目录名对齐，避免发布时名字错位', () => {
+    const dirs = ['tower', 'ledger', 'replay', 'quota', 'vault', 'skyport']
+    for (const d of dirs) {
+        const pkg = JSON.parse(read(`packages/${d}/package.json`))
+        const expected = d === 'tower' ? 'dsh-plugin-tower' : `@lingda-ai/dsh-plugin-${d}`
+        assert.equal(pkg.name, expected, `${d} 目录对应包名应为 ${expected}`)
+    }
+})
