@@ -1,0 +1,84 @@
+{
+  "name": "dsh-plugin-tower",
+  "version": "0.12.0",
+  "description": "Tower: a local control tower for live agents in the right sidebar — goals, background jobs, schedules and the interventions they need.",
+  "author": "LingDaAi (lingda-ai)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lingda-ai/dsh-plugin-tower.git"
+  },
+  "homepage": "https://gitee.com/linzhengtong/dsh-plugin-tower#readme",
+  "bugs": {
+    "url": "https://gitee.com/linzhengtong/dsh-plugin-tower/issues"
+  },
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "docs",
+    "scripts",
+    "test"
+  ],
+  "icon": "./icon.svg",
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "dsh-plugin",
+    "dsh-better-sidebar",
+    "agent",
+    "supervision",
+    "goal",
+    "orchestration",
+    "sidebar"
+  ],
+  "license": "Apache-2.0",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  },
+  "engines": {
+    "node": ">=22.6"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-sidebar-right"
+      ]
+    },
+    "catalog": {
+      "category": "workflow",
+      "summary": {
+        "en": "Tower keeps every DSH session and background job on one screen: what is running, what is blocked, what waits for you — and lets you act in place.",
+        "zh": "塔台：一屏看清在飞、卡住、待处置的会话与后台作业，并就地放行、暂停、终止。"
+      },
+      "capabilities": [
+        "session",
+        "background-jobs",
+        "schedules",
+        "local-endpoint",
+        "dsh-client-ui-sidebar-right"
+      ]
+    }
+  },
+  "scripts": {
+    "test": "node scripts/run-tests.mjs",
+    "verify:artifact": "node scripts/verify-artifact.mjs --pack --tests ./test",
+    "prepublishOnly": "node scripts/verify-artifact.mjs --pack --tests ./test"
+  }
+}
