@@ -48,6 +48,10 @@ window.__ModuleLoader__.load({
         kCost: '本次花费',
         kSteps: '步数',
         kSaved: '缓存已省',
+        measIn: '输入',
+        measCache: '缓存',
+        measOut: '输出',
+        measCacheWrite: '缓存写',
         tabTimeline: '时间轴',
         tabHotspot: '热点',
         tabCompare: '对比',
@@ -98,6 +102,10 @@ window.__ModuleLoader__.load({
         kCost: 'Cost',
         kSteps: 'Steps',
         kSaved: 'Saved',
+        measIn: 'in',
+        measCache: 'cache',
+        measOut: 'out',
+        measCacheWrite: 'cache write',
         tabTimeline: 'Timeline',
         tabHotspot: 'Hotspots',
         tabCompare: 'Compare',
@@ -188,10 +196,11 @@ window.__ModuleLoader__.load({
       const parts = []
       for (const row of rows) {
         for (const m of row.meas || []) {
-          const label = m.unit === 'token.input' ? '输入'
-            : m.unit === 'token.cache_read' ? '缓存'
-              : m.unit === 'token.output' ? '输出'
-                : m.unit === 'token.cache_write' ? '缓存写' : m.unit
+          // 计量单位也得跟语言走：英文宿主上出现"输入 1.2k"就是混排
+          const label = m.unit === 'token.input' ? T.measIn
+            : m.unit === 'token.cache_read' ? T.measCache
+              : m.unit === 'token.output' ? T.measOut
+                : m.unit === 'token.cache_write' ? T.measCacheWrite : m.unit
           const value = tokens(m.value)
           if (value) parts.push(label + ' ' + value)
         }

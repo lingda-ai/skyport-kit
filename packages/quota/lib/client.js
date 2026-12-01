@@ -69,6 +69,7 @@ window.__ModuleLoader__.load({
         errTitle: '额度读不出来',
         emptyTitle: '还没有消耗',
         emptyBody: '发一条消息就开始计。数据只记金额与次数，不记内容。',
+        footNote: '只记金额与次数，不记对话内容；配置在 ~/.dsh/ops/quota/policy.json，改完即生效',
         notConfigured: '未设预算',
         config: '配置',
       },
@@ -106,6 +107,7 @@ window.__ModuleLoader__.load({
         errTitle: 'Budget unavailable',
         emptyTitle: 'Nothing spent yet',
         emptyBody: 'Send one message to start. Only amounts and counts are recorded.',
+        footNote: 'Amounts and counts only, never conversation content. Policy lives in ~/.dsh/ops/quota/policy.json and applies immediately.',
         notConfigured: 'no budget',
         config: 'Config',
       },
@@ -485,7 +487,7 @@ window.__ModuleLoader__.load({
 
       const foot = h('div', {
         style: { padding: '10px 14px 12px', fontSize: 10.5, lineHeight: 1.65, color: C.t4 },
-      }, '只记金额与次数，不记对话内容；配置在 ~/.dsh/ops/quota/policy.json，改完即生效')
+      }, T.footNote)
 
       return h('div', { style: { display: 'flex', flexDirection: 'column', minHeight: 0 } }, head, body, foot)
     }
