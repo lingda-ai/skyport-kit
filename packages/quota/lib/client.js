@@ -53,6 +53,12 @@ window.__ModuleLoader__.load({
         forecastEarly: '刚开始，还看不出趋势',
         calls: '{n} 次调用',
         saved: '缓存已省 {v}',
+        kCalls: '调用次数',
+        kSaved: '缓存已省',
+        kPolicy: '到线策略',
+        policyDowngrade: '降级',
+        policyNotify: '只提醒',
+        times: '{n} 次',
         unknown: '{n} 次费率未知，未计入',
         actionDowngrade: '到线后：降级到 {model}（不打断会话）',
         actionNotify: '到线后：只提醒，不拦截',
@@ -84,6 +90,12 @@ window.__ModuleLoader__.load({
         forecastEarly: 'Too early to project',
         calls: '{n} calls',
         saved: 'cache saved {v}',
+        kCalls: 'Calls',
+        kSaved: 'Cache saved',
+        kPolicy: 'At limit',
+        policyDowngrade: 'Downgrade',
+        policyNotify: 'Notify only',
+        times: '{n}x',
         unknown: '{n} calls unpriced, excluded',
         actionDowngrade: 'At the limit: downgrade to {model} (session continues)',
         actionNotify: 'At the limit: notify only',
@@ -310,23 +322,49 @@ window.__ModuleLoader__.load({
             data.policyWarnings.join('；'))
             : null,
 
-          // 三格
-          h('div', { style: { display: 'flex', gap: 8, padding: '12px 14px 4px' } },
+          // 三格：卡片化，等高，标签在上、数字在下（原来三行文字盒子高低不齐）
+          h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 8, padding: '12px 14px 4px' } },
             [
-              [T.calls.replace('{n}', String(data.total.calls ?? 0)), null],
-              [T.saved.replace('{v}', money(data.saved.amount, data.currency) || '—'), C.green],
-              [data.total.unknown > 0 ? T.unknown.replace('{n}', String(data.total.unknown)) : action, data.total.unknown > 0 ? C.amber : C.t3],
-            ].map(([text, color], index) => h('div', {
+              [T.kCalls, String(data.total.calls ?? 0), C.t1, null],
+              [T.kSaved, money(data.saved.amount, data.currency) || '—', C.green, null],
+              [
+                T.kPolicy,
+                hasBudget
+                  ? (policy.action && policy.action.atLimit === 'downgrade' ? T.policyDowngrade : T.policyNotify)
+                  : '—',
+                data.total.unknown > 0 ? C.amber : C.t1,
+                hasBudget && policy.action && policy.action.atLimit === 'downgrade'
+                  ? ('→ ' + (policy.action.downgradeModel || '—'))
+                  : (data.total.unknown > 0 ? T.unknown.replace('{n}', String(data.total.unknown)) : null),
+              ],
+            ].map(([label, value, color, hint], index) => h('div', {
               key: index,
               style: {
-                flex: 1, minWidth: 0, padding: '7px 8px', background: '#fafbfd',
-                borderRadius: 8, fontSize: 10.5, lineHeight: 1.5, color: color || C.t2,
+                display: 'flex', flexDirection: 'column', minHeight: 64, minWidth: 0,
+                background: '#fff', border: '1px solid #e9edf3', borderRadius: 10, padding: '9px 10px',
               },
-            }, text)),
+            },
+            h('div', { style: { fontSize: 10.5, color: C.t3, marginBottom: 4, whiteSpace: 'nowrap' } }, label),
+            h('div', {
+              style: {
+                fontSize: 16, fontWeight: 600, color, lineHeight: 1.2,
+                fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap',
+                overflow: 'hidden', textOverflow: 'ellipsis',
+              },
+            }, value),
+            hint
+              ? h('div', {
+                style: {
+                  marginTop: 'auto', paddingTop: 4, fontSize: 10, color: C.t4, lineHeight: 1.45,
+                  overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
+                },
+                title: hint,
+              }, hint)
+              : h('div', { style: { marginTop: 'auto' } }))),
           ),
 
           // 预测
-          h('div', { style: { padding: '8px 14px 0', fontSize: 11, color: C.t3 } },
+          h('div', { style: { padding: '10px 14px 0', fontSize: 11, color: C.t3 } },
             data.forecast
               ? (data.forecast.projected > (hasBudget ? limit : Infinity)
                 ? h('span', { style: { color: C.red } },
@@ -356,8 +394,9 @@ window.__ModuleLoader__.load({
                 },
                 title: item.sid,
               }, item.title || item.cwdName || item.sid.slice(0, 16)),
-              h('span', { style: { fontSize: 11, color: C.t4 } }, (item.calls ?? 0) + ''),
-              h('span', { style: { fontSize: 11.5, color: C.t1, fontVariantNumeric: 'tabular-nums' } },
+              h('span', { style: { fontSize: 10.5, color: C.t4, fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' } },
+                T.times.replace('{n}', String(item.calls ?? 0))),
+              h('span', { style: { fontSize: 11.5, color: C.t1, fontVariantNumeric: 'tabular-nums', minWidth: 52, textAlign: 'right' } },
                 money(item.amount, data.currency) || '—'),
               )))
             : null,

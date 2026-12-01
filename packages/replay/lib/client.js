@@ -45,6 +45,9 @@ window.__ModuleLoader__.load({
       zh: {
         title: '黑匣子',
         guideDesc: '会话回放：每一步做了什么、花了多少、成没成',
+        kCost: '本次花费',
+        kSteps: '步数',
+        kSaved: '缓存已省',
         tabTimeline: '时间轴',
         tabHotspot: '热点',
         tabCompare: '对比',
@@ -92,6 +95,9 @@ window.__ModuleLoader__.load({
       en: {
         title: 'Black Box',
         guideDesc: 'Session replay: what each step did, what it cost, whether it worked',
+        kCost: 'Cost',
+        kSteps: 'Steps',
+        kSaved: 'Saved',
         tabTimeline: 'Timeline',
         tabHotspot: 'Hotspots',
         tabCompare: 'Compare',
@@ -329,12 +335,12 @@ window.__ModuleLoader__.load({
             },
           }, sub)
           : null,
-        barWidth > 0
-          ? h('div', { style: { height: 3, borderRadius: 2, background: '#f0f3f7', marginTop: 5, overflow: 'hidden' } },
+        barWidth > 0 && props.count > 1
+          ? h('div', { style: { height: 2, borderRadius: 2, background: '#f2f5f9', marginTop: 6, maxWidth: '62%', overflow: 'hidden' } },
             h('i', {
               style: {
                 display: 'block', height: '100%', width: barWidth + '%',
-                background: op.tone === 'err' ? '#d08a80' : op.tone === 'model' ? '#c9d3e2' : '#dfe5ee',
+                background: op.tone === 'err' ? '#d9a49c' : op.tone === 'model' ? '#aebfd8' : '#d3dbe6',
                 borderRadius: 2,
               },
             }))
@@ -382,7 +388,9 @@ window.__ModuleLoader__.load({
       }
 
       return h('div', { style: { padding: '2px 14px 6px' } },
-        filtered.map((row) => h(SpanRow, { key: row.eid || (row.op + row.at), row, maxAmount })),
+        filtered.map((row) => h(SpanRow, {
+          key: row.eid || (row.op + row.at), row, maxAmount, count: filtered.length,
+        })),
       )
     }
 
@@ -676,7 +684,9 @@ window.__ModuleLoader__.load({
       }, T.refresh),
       )
 
-      const tabs = h('div', { style: { display: 'flex', gap: 6, padding: '8px 14px 6px' } },
+      const tabs = h('div', {
+        style: { display: 'flex', gap: 6, padding: '8px 14px 8px', borderBottom: '1px solid ' + C.hair },
+      },
         Chip({ label: T.tabTimeline, on: mode === 'timeline', onClick: () => setMode('timeline') }),
         Chip({ label: T.tabHotspot, on: mode === 'hotspot', onClick: () => setMode('hotspot') }),
         Chip({ label: T.tabCompare, on: mode === 'compare', onClick: () => setMode('compare') }),
@@ -695,21 +705,50 @@ window.__ModuleLoader__.load({
           : h(Empty, { title: T.errTitle, body: error, hint: T.emptyHint })
       } else if (mode === 'timeline') {
         body = h('div', null,
-          h('div', { style: { padding: '10px 14px 0' } },
-            h('div', { style: { display: 'flex', alignItems: 'baseline', gap: 8, flexWrap: 'wrap' } },
-              h('span', { style: { fontSize: 22, fontWeight: 600, color: C.t1, fontVariantNumeric: 'tabular-nums' } },
-                money(sumCost) || '—'),
-              h('span', { style: { fontSize: 11, color: C.t3 } }, stepCount + ' 步' + (failCount > 0 ? ' · ' + failCount + ' 次失败' : '')),
-            ),
-            sumSaved && Number.isFinite(sumSaved.amount) && sumSaved.amount > 0
-              ? h('div', { style: { marginTop: 4, fontSize: 11, color: C.green, fontVariantNumeric: 'tabular-nums' } },
-                '缓存已省 ' + money(sumSaved))
-              : null,
-            timeline && timeline.sum && timeline.sum.cost && timeline.sum.cost.unknownEntries > 0
-              ? h('div', { style: { marginTop: 4, fontSize: 11, color: C.amber } },
-                timeline.sum.cost.unknownEntries + ' ' + T.unknownRate)
-              : null,
+          // 三张卡：花费 / 步数 / 缓存已省。原来是一串裸文本，扫读时找不到重点
+          h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 8, padding: '10px 14px 0' } },
+            [
+              [T.kCost, money(sumCost) || '—', C.t1, null],
+              [
+                T.kSteps,
+                String(stepCount),
+                C.t1,
+                failCount > 0 ? T.filterFailed + ' ' + failCount : null,
+              ],
+              [
+                T.kSaved,
+                sumSaved && Number.isFinite(sumSaved.amount) && sumSaved.amount > 0 ? money(sumSaved) : '—',
+                sumSaved && Number.isFinite(sumSaved.amount) && sumSaved.amount > 0 ? C.green : C.t3,
+                null,
+              ],
+            ].map(([label, value, color, hint], index) => h('div', {
+              key: index,
+              style: {
+                display: 'flex', flexDirection: 'column', minHeight: 64, minWidth: 0,
+                background: '#fff', border: '1px solid #e9edf3', borderRadius: 10, padding: '9px 10px',
+              },
+            },
+            h('div', { style: { fontSize: 10.5, color: C.t3, marginBottom: 4, whiteSpace: 'nowrap' } }, label),
+            h('div', {
+              style: {
+                fontSize: 16, fontWeight: 600, color, lineHeight: 1.2,
+                fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap',
+                overflow: 'hidden', textOverflow: 'ellipsis',
+              },
+            }, value),
+            hint
+              ? h('div', {
+                style: {
+                  marginTop: 'auto', paddingTop: 4, fontSize: 10, color: C.red, lineHeight: 1.45,
+                  overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
+                },
+              }, hint)
+              : h('div', { style: { marginTop: 'auto' } }))),
           ),
+          timeline && timeline.sum && timeline.sum.cost && timeline.sum.cost.unknownEntries > 0
+            ? h('div', { style: { padding: '6px 14px 0', fontSize: 10.5, color: C.amber } },
+              timeline.sum.cost.unknownEntries + ' ' + T.unknownRate)
+            : null,
           h('div', { style: { display: 'flex', gap: 6, padding: '8px 14px 6px' } },
             Chip({ label: T.filterAll, on: filter === 'all', onClick: () => setFilter('all') }),
             Chip({ label: T.filterCostly, on: filter === 'costly', onClick: () => setFilter('costly') }),

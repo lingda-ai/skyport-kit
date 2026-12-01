@@ -98,6 +98,13 @@ window.__ModuleLoader__.load({
       // 否则英文系统上会出现"英文标签 + 中文正文"的混排。需要英文时显式设置 localStorage 的 dsh.locale=en。
       return /^en/i.test(id) ? 'en' : 'zh'
     }
+    // 备份 id 形如 20261129-230801（可带 -2 后缀），列表里显示成人读时间
+    function stampLabel(id) {
+      const m = /^(\d{4})(\d{2})(\d{2})-([\d]{2})(\d{2})/.exec(String(id || ''))
+      if (!m) return String(id || '')
+      return `${m[2]}/${m[3]} ${m[4]}:${m[5]}`
+    }
+
     function clockOf(at) {
       if (!Number.isFinite(at)) return '—'
       const d = new Date(at)
@@ -237,17 +244,23 @@ window.__ModuleLoader__.load({
 
         body = h('div', null,
           h('div', { style: { padding: '12px 14px 0' } },
-            h('div', { style: { display: 'flex', alignItems: 'baseline', gap: 8 } },
-              h('span', { style: { fontSize: 11, color: C.t3 } }, T.latest),
+            h('div', {
+              style: { background: '#fff', border: '1px solid #e9edf3', borderRadius: 10, padding: '10px 11px' },
+            },
+            h('div', { style: { display: 'flex', alignItems: 'center', gap: 8 } },
+              h('span', { style: { fontSize: 10.5, color: C.t3, whiteSpace: 'nowrap' } }, T.latest),
               h('span', {
-                style: { fontSize: 13, fontWeight: 600, color: C.t1, fontFamily: 'ui-monospace, monospace' },
-              }, current ? current.id : '—'),
-              intact === null ? null : h(Tag, { tone: intact ? 'ok' : 'bad', text: intact ? T.intact : T.broken }),
+                style: { fontSize: 13.5, fontWeight: 600, color: C.t1, whiteSpace: 'nowrap' },
+                title: current ? current.id : '',
+              }, current ? stampLabel(current.id) : '—'),
+              intact === null ? null : h('span', { style: { marginLeft: 'auto' } },
+                h(Tag, { tone: intact ? 'ok' : 'bad', text: intact ? T.intact : T.broken })),
             ),
             current
-              ? h('div', { style: { marginTop: 4, fontSize: 10.5, color: C.t3 } },
-                clockOf(current.createdAt) + ' · ' + T.files.replace('{n}', String(current.files)) + ' · ' + kb(current.bytes))
+              ? h('div', { style: { marginTop: 5, fontSize: 10.5, color: C.t3 } },
+                T.files.replace('{n}', String(current.files)) + ' · ' + kb(current.bytes))
               : null,
+            ),
           ),
 
           diff
@@ -274,17 +287,21 @@ window.__ModuleLoader__.load({
               key: item.id,
               onClick: () => setPicked(item.id),
               style: {
-                display: 'flex', gap: 8, padding: '6px 0', alignItems: 'baseline', cursor: 'pointer',
+                display: 'flex', gap: 8, padding: '7px 0', alignItems: 'center', cursor: 'pointer',
                 opacity: picked === item.id ? 1 : 0.72,
               },
             },
             h('span', {
               style: {
-                width: 12, flex: 'none', fontSize: 10, color: picked === item.id ? C.blue : C.t4,
+                width: 6, height: 6, flex: 'none', borderRadius: 999,
+                background: picked === item.id ? C.blue : '#d5dbe4',
               },
-            }, picked === item.id ? '●' : '○'),
-            h('span', { style: { flex: 1, minWidth: 0, fontSize: 11.5, color: C.t2, fontFamily: 'ui-monospace, monospace' } }, item.id),
-            h('span', { style: { fontSize: 10.5, color: C.t4 } }, kb(item.bytes)),
+            }),
+            h('span', {
+              style: { flex: 1, minWidth: 0, fontSize: 11.5, color: C.t2, fontVariantNumeric: 'tabular-nums' },
+              title: item.id + (item.broken ? '（损坏）' : ''),
+            }, stampLabel(item.id)),
+            h('span', { style: { fontSize: 10.5, color: C.t4, fontVariantNumeric: 'tabular-nums' } }, kb(item.bytes)),
             ))),
 
           h('div', { style: { padding: '10px 14px 4px' } },
