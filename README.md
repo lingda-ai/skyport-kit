@@ -14,6 +14,18 @@ DSH（DeepSeek Harness）机器侧单机面板合集。装在每台机器的 DSH
 | `packages/quota` | `@lingda-ai/dsh-plugin-quota` | 航油 | 本地额度与告警 |
 | `packages/vault` | `@lingda-ai/dsh-plugin-vault` | 机库 | 备份与恢复 |
 | `packages/skyport` | `@lingda-ai/dsh-plugin-skyport` | 空港 | 把上面几块拼成一屏（壳） |
+| `packages/skyport-kit` | `@lingda-ai/dsh-plugin-skyport-kit` | 元包 | 一条命令装齐五个面板（bundle，不含业务代码） |
+
+## 安装（一条命令）
+
+```bash
+dsh plugin add @lingda-ai/dsh-plugin-skyport-kit
+```
+
+这是 bundle 元包：它会一并装上五个面板并把五行一起激活，不用逐个 `plugin add`。
+装完正常启动 profile，右栏默认收起，点「打开右侧边栏」→「新标签页」，或在「开始」页的卡片里直接点「空港 / 黑匣子 / 航油 / 机库 / 账本」。
+
+想只装某一块，直接装对应包即可（每个包自己也有 `cordis.patch.yml`）。
 
 ## 关系
 
@@ -57,6 +69,9 @@ DSH 插件市场（dsh-plugin.org）在把 npm 包绑定到仓库时，只认 `r
 （见 `dsh-plugin-hub` 的 `npm-resolve.ts` → `githubRepoOf()`）。指向合仓会导致包只能从 git 装，
 进不了市场的一键安装。
 
+例外是元包 `@lingda-ai/dsh-plugin-skyport-kit`：它本身没有业务代码，只有 `cordis.patch.yml` 装配表，
+所以 `repository` 老实指回本合仓（`lingda-ai/skyport-kit`），不做单仓映射。
+
 所以：**开发、测试、发版都在本仓**，`repository` 只是市场入口的地址；真实源码位置写在
 `homepage`（指向本仓对应目录）和各单仓 README 顶部的「已合仓」横幅里。
 
@@ -68,6 +83,13 @@ pnpm test                 # 各包 node:test
 node --test test/contract.test.mjs   # 跨包契约
 pnpm changeset            # 版本与发布
 ```
+
+## 收录授权
+
+本仓及其下的插件按 [dsh-plugin.org](https://dsh-plugin.org/) 的要求提交收录：仓库公开、带 `dsh-plugin` topic、
+README 含本授权声明、包内 `package.json` 带名称与版本。
+
+授权 [dsh-plugin.org](https://dsh-plugin.org/) 展示、索引与分发本仓发布的插件包元数据（名称、版本、描述、README）。
 
 ## 许可
 

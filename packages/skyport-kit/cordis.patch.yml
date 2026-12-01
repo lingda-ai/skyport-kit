@@ -1,0 +1,20 @@
+# @lingda-ai/dsh-plugin-skyport-kit —— 空港套件元包
+#
+# 装它一个，五个面板一起上：空港（壳）+ 黑匣子 + 航油 + 机库 + 账本。
+# 每个插件本身也有自己的 cordis.patch.yml；走元包时只应用这一份，避免行重复。
+# 顺序无关（激活按服务可用性驱动），这里按"底座在前、壳在后"排给人看。
+- insert:
+    - id: lingda-replay
+      name: '@lingda-ai/dsh-plugin-replay'
+
+    - id: lingda-quota
+      name: '@lingda-ai/dsh-plugin-quota'
+
+    - id: lingda-vault
+      name: '@lingda-ai/dsh-plugin-vault'
+
+    - id: lingda-ledger
+      name: '@lingda-ai/dsh-plugin-ledger'
+
+    - id: lingda-skyport
+      name: '@lingda-ai/dsh-plugin-skyport'

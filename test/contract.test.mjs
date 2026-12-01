@@ -42,3 +42,26 @@ test('包名与目录名对齐，避免发布时名字错位', () => {
         assert.equal(pkg.name, expected, `${d} 目录对应包名应为 ${expected}`)
     }
 })
+
+test('元包把五个面板都装上，且 patch 与依赖一一对应', () => {
+    const pkg = JSON.parse(read('packages/skyport-kit/package.json'))
+    const deps = Object.keys(pkg.dependencies || {})
+    assert.deepEqual(deps.sort(), [
+        '@lingda-ai/dsh-plugin-ledger',
+        '@lingda-ai/dsh-plugin-quota',
+        '@lingda-ai/dsh-plugin-replay',
+        '@lingda-ai/dsh-plugin-skyport',
+        '@lingda-ai/dsh-plugin-vault',
+    ], '元包依赖必须正好是五个面板包')
+
+    const patch = read('packages/skyport-kit/cordis.patch.yml')
+    const names = [...patch.matchAll(/name:\s*'([^']+)'/g)].map((m) => m[1])
+    assert.deepEqual(names.sort(), deps.slice().sort(), 'patch 里的 name 必须与 dependencies 完全一致，否则装了不生效')
+
+    const ids = [...patch.matchAll(/id:\s*([A-Za-z0-9-]+)/g)].map((m) => m[1])
+    assert.equal(new Set(ids).size, ids.length, 'patch 里 id 不能重复，否则后写的会盖掉前一行')
+
+    assert.equal(pkg.dsh.bundle.patch, './cordis.patch.yml', '元包必须声明 bundle.patch')
+    assert.equal(pkg.license, 'Apache-2.0')
+    assert.match(read('packages/skyport-kit/LICENSE'), /END OF TERMS AND CONDITIONS/)
+})

@@ -34,6 +34,24 @@ importers:
 
   packages/skyport: {}
 
+  packages/skyport-kit:
+    dependencies:
+      '@lingda-ai/dsh-plugin-ledger':
+        specifier: workspace:^
+        version: link:../ledger
+      '@lingda-ai/dsh-plugin-quota':
+        specifier: workspace:^
+        version: link:../quota
+      '@lingda-ai/dsh-plugin-replay':
+        specifier: workspace:^
+        version: link:../replay
+      '@lingda-ai/dsh-plugin-skyport':
+        specifier: workspace:^
+        version: link:../skyport
+      '@lingda-ai/dsh-plugin-vault':
+        specifier: workspace:^
+        version: link:../vault
+
   packages/tower: {}
 
   packages/vault: {}
