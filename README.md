@@ -26,6 +26,18 @@ DSH（DeepSeek Harness）机器侧单机面板合集。装在每台机器的 DSH
 分仓时契约一变就没人替对手方报错：`replay` provide 的键叫 `list`，`skyport` 只认 `listSessions`，
 真机上把"已安装"读成"未安装"（0.1.0 事故）。合仓后 `test/contract.test.mjs` 在 CI 里替他们互相看着。
 
+## 发布元数据为什么指回单仓
+
+各包 `package.json` 的 `repository` 指向**对外的单仓**（`lingda-ai/dsh-plugin-*`），不是本合仓，这是刻意的：
+
+DSH 插件市场（dsh-plugin.org）在把 npm 包绑定到仓库时，只认 `repository.url` 精确等于
+`github.com/<owner>/<repo>`，多一段路径就不匹配、`directory` 字段完全不读
+（见 `dsh-plugin-hub` 的 `npm-resolve.ts` → `githubRepoOf()`）。指向合仓会导致包只能从 git 装，
+进不了市场的一键安装。
+
+所以：**开发、测试、发版都在本仓**，`repository` 只是市场入口的地址；真实源码位置写在
+`homepage`（指向本仓对应目录）和各单仓 README 顶部的「已合仓」横幅里。
+
 ## 开发
 
 ```bash

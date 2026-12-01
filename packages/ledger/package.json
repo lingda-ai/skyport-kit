@@ -1,6 +1,6 @@
 {
   "name": "@lingda-ai/dsh-plugin-ledger",
-  "version": "0.1.21",
+  "version": "0.1.22",
   "license": "Apache-2.0",
   "type": "module",
   "description": "DSH 插件：运行时账本（成本/用量观测）。右栏面板按会话显示 token、费用与缓存命中率，带预算守卫，并向模型注册 ledger_query 工具。自包含单包，零运行时依赖，便于从任意镜像源安装。",
@@ -13,14 +13,13 @@
     "deepseek-harness"
   ],
   "author": "LingDaAi",
-  "homepage": "https://gitee.com/linzhengtong/dsh-plugin-ledger#readme",
+  "homepage": "https://github.com/lingda-ai/skyport-kit/tree/main/packages/ledger",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/lingda-ai/skyport-kit.git",
-    "directory": "packages/ledger"
+    "url": "git+https://github.com/lingda-ai/dsh-plugin-ledger.git"
   },
   "bugs": {
-    "url": "https://gitee.com/linzhengtong/dsh-plugin-ledger/issues"
+    "url": "https://github.com/lingda-ai/dsh-plugin-ledger/issues"
   },
   "publishConfig": {
     "access": "public"

@@ -1,6 +1,6 @@
 {
   "name": "@lingda-ai/dsh-plugin-vault",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "机库：DSH 配置备份与回滚。装插件、改 profile 前拍一份快照，改坏了用一条命令退回上一次能用的状态。只备份配置，绝不备份任何密钥。",
   "keywords": [
     "dsh",
@@ -16,12 +16,11 @@
   "author": "LingDaAi",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/lingda-ai/skyport-kit.git",
-    "directory": "packages/vault"
+    "url": "git+https://github.com/lingda-ai/dsh-plugin-vault.git"
   },
-  "homepage": "https://gitee.com/linzhengtong/dsh-plugin-vault#readme",
+  "homepage": "https://github.com/lingda-ai/skyport-kit/tree/main/packages/vault",
   "bugs": {
-    "url": "https://gitee.com/linzhengtong/dsh-plugin-vault/issues"
+    "url": "https://github.com/lingda-ai/dsh-plugin-vault/issues"
   },
   "type": "module",
   "main": "index.js",
