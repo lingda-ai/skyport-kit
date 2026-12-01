@@ -96,7 +96,8 @@ npx @lingda-ai/dsh-plugin-vault restore 20261129-2230
 
 ## 权限与兼容
 
-- 需要 Node ≥ 22.6（用了 `node:test` 与 ESM 原生能力）。
+- **兼容性**：DSH `0.2.2-rc.5`（Node 24.22）真机实测通过——面板挂载、备份列表、校验与差异读取均正常；DSH `0.1.x` 未验证。
+- 需要 Node ≥ 22.6（插件自身；DSH 0.2.x 本体要求 ≥ 24.9）。
 - 零运行时依赖；不发起任何外部网络请求。
 - 读权限：`DSH_HOME`（默认 `~`）下的配置类文件；写权限：`~/.dsh/ops/vault/` 与 `restore` 时的目标配置文件。
 - 仅在用户显式执行 `dsh-vault restore`（或 `npx @lingda-ai/dsh-plugin-vault restore`） 时写配置；插件加载本身**从不写任何文件**。

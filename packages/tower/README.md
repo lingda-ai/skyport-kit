@@ -162,6 +162,7 @@ export TOWER_POLICY=~/code/ops/.tower/policy.json
 **兼容**
 
 - DSH `0.1.7-rc.2` 实测可加载
+- **未适配 DSH 0.2.x**：tower 是独立 app bundle（自带 `webServer`），与 0.2.x 的 web profile 同开会顶掉启动流程，实测卡在 `Waiting for services`。装它就别同时用 0.2.x 的 web profile
 - Node `>= 22.6`（与 dsh 本体运行时要求对齐）
 - 宿主形态：`dsh web` 与 Desktop 有右侧栏；纯终端会话无右栏，但作业与定时仍照常执行
 

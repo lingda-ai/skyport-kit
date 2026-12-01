@@ -26,6 +26,18 @@ DSH（DeepSeek Harness）机器侧单机面板合集。装在每台机器的 DSH
 分仓时契约一变就没人替对手方报错：`replay` provide 的键叫 `list`，`skyport` 只认 `listSessions`，
 真机上把"已安装"读成"未安装"（0.1.0 事故）。合仓后 `test/contract.test.mjs` 在 CI 里替他们互相看着。
 
+## 兼容性（实测，不是"应该能跑"）
+
+| 宿主 | 结果 | 说明 |
+|---|---|---|
+| DSH `0.2.2-rc.5` + Node 24.22 | ✅ 五个面板实测通过 | `kit22` profile，右栏 tab 全部注册、面板渲染、读本机端点正常 |
+| DSH `0.1.7-rc.2` | ⚠️ 未验证 | 本机装不齐宿主客户端包（`dsh-client-ui-dockkit` 等 dependencies 为空、lib 直接 import `.module.css`），是环境问题不是插件问题 |
+| DSH `0.2.x` 其它 rc | 未逐版本验证 | 客户端契约按 `dsh-client-ui-sidebar-files/lib/client.js` 对齐，同大版本应可用 |
+
+Node：各包 `engines` 写 `>= 22.6`（插件自身代码要求），而 **DSH 0.2.x 本体要求 Node ≥ 24.9**，实际以 `dsh` 的声明为准。
+
+塔台（tower）是例外：它是独立 app bundle、自带 `webServer`，与 0.2.x 的 web profile 同开会顶掉启动流程（实测卡 `Waiting for services`），**暂未适配 0.2.x**。
+
 ## 发布元数据为什么指回单仓
 
 各包 `package.json` 的 `repository` 指向**对外的单仓**（`lingda-ai/dsh-plugin-*`），不是本合仓，这是刻意的：

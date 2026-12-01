@@ -95,7 +95,8 @@ dsh plugin --profile <你的 profile> add @lingda-ai/dsh-plugin-quota
 | 网络 | **无任何外网请求**；只提供本机 `GET /dsh-quota/api` 只读接口 |
 | 读取范围 | 可选读 `~/.dsh/ledger/pricing.json`（与账本同源的费率覆盖文件） |
 | 宿主接口 | `session/event`、`agent/request`、`webServer`、`tools`；缺任何一个都降级而不是失效 |
-| Node | ≥ 22.6 |
+| Node | ≥ 22.6（插件自身）；DSH 0.2.x 本体要求 ≥ 24.9 |
+| DSH | `0.2.2-rc.5` 实测通过；`0.1.x` 未验证 |
 | 运行时依赖 | 无 |
 
 没有 `agent/request` 能力时：只记钱与提醒，不降级。

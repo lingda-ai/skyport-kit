@@ -74,7 +74,8 @@ dsh plugin add @lingda-ai/dsh-plugin-replay
 | 写入范围 | 只写自己目录；不写 profile、不写配置、不改宿主状态 |
 | 读取范围 | 可选读取 `~/.dsh/ledger/pricing.json`（账本的费率覆盖文件）；不存在就用内置价表 |
 | 宿主接口 | `session/event`、`session/disposed`、`webServer.register`；缺一个就降级，不会半死不活 |
-| Node | ≥ 22.6 |
+| Node | ≥ 22.6（插件自身）；DSH 0.2.x 本体要求 ≥ 24.9 |
+| DSH | `0.2.2-rc.5` 实测通过；`0.1.x` 未验证 |
 | 计价 | 与账本同源（官方页面 2026-11-19）；算不出的模型显示 `—`，绝不用 0 冒充 |
 
 **为什么读账本的 pricing.json**：两个插件对同一会话报出两个金额是信任级事故。
