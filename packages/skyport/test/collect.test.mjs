@@ -154,3 +154,40 @@ test('全部金额未知时不说"花了 ¥0"，直接说暂时未知', () => {
   assert.match(summary.headline, /金额暂时未知/)
   assert.ok(!/花了 ¥0(?!\.)/.test(summary.headline), summary.headline)
 })
+
+// 英文宿主上，服务端拼出来的整句若还是中文，面板就变成"英文标签 + 中文正文"。
+// 这条门禁用中日韩字符范围卡住：英文模式下一个汉字都不许出现。
+const CJK = /[\u4e00-\u9fff]/
+
+test('英文模式：结论与提醒不含任何中文（否则就是混排）', () => {
+  const summary = collectSummary({
+    replay: fakeReplay([session(), session({ sid: 's2', cost: null, closed: false })]),
+    quota: fakeQuota({ amount: 5, ratio: 0.25 }),
+    vault: fakeVault([{ id: '20261129-2230', createdAt: now, files: 47, bytes: 30_000 }]),
+    now,
+    lang: 'en',
+  })
+  assert.doesNotMatch(summary.headline, CJK, 'headline 必须是英文')
+  assert.match(summary.headline, /session/)
+  for (const tip of summary.tips) {
+    assert.doesNotMatch(tip.text, CJK, `提醒文案混进中文：${tip.text}`)
+    assert.doesNotMatch(tip.action, CJK, `动作名混进中文：${tip.action}`)
+  }
+})
+
+test('英文模式：未设预算 / 缺模块这类提醒也不许中文', () => {
+  const summary = collectSummary({ quota: fakeQuota({ limit: null, amount: 0, ratio: 0 }), now, lang: 'en' })
+  const all = summary.tips.map((t) => t.text + '|' + t.action).join(' ')
+  assert.doesNotMatch(summary.headline, CJK)
+  assert.doesNotMatch(all, CJK, all)
+})
+
+test('默认仍是中文：不传 lang 时结论用中文标点', () => {
+  const summary = collectSummary({
+    replay: fakeReplay([session()]),
+    quota: fakeQuota(),
+    vault: fakeVault([]),
+    now,
+  })
+  assert.match(summary.headline, /。$/, '中文结论以句号收尾')
+})

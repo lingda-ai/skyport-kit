@@ -38,6 +38,16 @@ Node：各包 `engines` 写 `>= 22.6`（插件自身代码要求），而 **DSH 
 
 塔台（tower）是例外：它是独立 app bundle、自带 `webServer`，与 0.2.x 的 web profile 同开会顶掉启动流程（实测卡 `Waiting for services`），**暂未适配 0.2.x**。
 
+## 语言策略（跟随宿主，中文兜底）
+
+面板文案跟随 DSH 宿主的界面语言，顺序是：显式覆盖（`localStorage.dsh.locale`）→ 宿主 `ctx.locale` 快照 →
+`<html lang>` → `navigator.language` → 中文兜底。宿主在设置里切语言，面板会直接重算并重渲染，不用重开页面。
+
+其它语种一律回落英文（只维护 zh / en 两本字典）。服务端拼的那句总结（`?summary=1&lang=`）同样按语言返回，
+否则英文宿主上会出现"英文标签 + 中文正文"的混排。
+
+例外：账本（ledger）目前只有中文文案，尚未接入宿主 locale。
+
 ## 发布元数据为什么指回单仓
 
 各包 `package.json` 的 `repository` 指向**对外的单仓**（`lingda-ai/dsh-plugin-*`），不是本合仓，这是刻意的：

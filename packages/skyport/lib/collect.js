@@ -163,65 +163,85 @@ function collectHangar(vault) {
  * 跨模块判断：哪些是"事实"，哪些是"提醒"。
  * 每条提醒都要能指向一个用户可以立刻做的动作，否则就是噪音。
  */
-function advise({ recorder, fuel, hangar }) {
+function translator(lang) {
+  const en = /^en/i.test(String(lang || ''))
+  return (zh, english) => (en ? english : zh)
+}
+
+/**
+ * 整句由服务端拼，但语言得跟宿主一致：面板本身双语，若这句话写死中文，
+ * 英文宿主上就会出现"英文标签 + 中文正文"——这正是我们要消掉的混排。
+ */
+function advise({ recorder, fuel, hangar }, lang) {
+  const tr = translator(lang)
   const tips = []
 
   if (fuel.ok && isNum(fuel.ratio)) {
     if (fuel.ratio >= 1) {
       tips.push({
         level: 'high',
-        text: `本周期已用 ${pct(fuel.ratio)}，${fuel.action?.atLimit === 'downgrade' ? '请求已按策略降级模型' : '策略未开启降级，可能继续超额'}`,
-        action: '查看航油',
+        text: tr(
+          `本周期已用 ${pct(fuel.ratio)}，${fuel.action?.atLimit === 'downgrade' ? '请求已按策略降级模型' : '策略未开启降级，可能继续超额'}`,
+          `Budget used ${pct(fuel.ratio)} this period — ${fuel.action?.atLimit === 'downgrade' ? 'requests already downgraded by policy' : 'no downgrade policy, overrun continues'}`,
+        ),
+        action: tr('查看航油', 'Open Fuel'),
       })
     } else if (fuel.ratio >= 0.8) {
-      tips.push({ level: 'mid', text: `本周期已用 ${pct(fuel.ratio)}，接近阈值`, action: '查看航油' })
+      tips.push({ level: 'mid', text: tr(`本周期已用 ${pct(fuel.ratio)}，接近阈值`, `Budget used ${pct(fuel.ratio)} this period — approaching the limit`), action: tr('查看航油', 'Open Fuel') })
     }
   }
   if (fuel.ok && fuel.limit === null) {
-    tips.push({ level: 'info', text: '还没设预算：现在不拦人，也不会有提醒', action: '设置预算' })
+    tips.push({ level: 'info', text: tr('还没设预算：现在不拦人，也不会有提醒', 'No budget yet: nothing is blocked and nobody is warned'), action: tr('设置预算', 'Set a budget') })
   }
   if (fuel.ok && fuel.warnings.length > 0) {
-    tips.push({ level: 'mid', text: `航油策略有 ${fuel.warnings.length} 条告警：${fuel.warnings[0]}`, action: '查看航油' })
+    tips.push({ level: 'mid', text: tr(`航油策略有 ${fuel.warnings.length} 条告警：${fuel.warnings[0]}`, `Fuel policy has ${fuel.warnings.length} warning(s): ${fuel.warnings[0]}`), action: tr('查看航油', 'Open Fuel') })
   }
   if (hangar.ok && hangar.count === 0) {
-    tips.push({ level: 'mid', text: '机库还是空的：装插件前没有可退回的状态', action: '备份一次' })
+    tips.push({ level: 'mid', text: tr('机库还是空的：装插件前没有可退回的状态', 'Hangar is empty: no state to roll back to before installing'), action: tr('备份一次', 'Take a snapshot') })
   }
   if (hangar.ok && hangar.broken > 0) {
-    tips.push({ level: 'high', text: `有 ${hangar.broken} 份备份校验不通过`, action: '查看机库' })
+    tips.push({ level: 'high', text: tr(`有 ${hangar.broken} 份备份校验不通过`, `${hangar.broken} snapshot(s) failed verification`), action: tr('查看机库', 'Open Hangar') })
   }
   if (recorder.ok && recorder.unknownSessions > 0) {
-    tips.push({ level: 'info', text: `今天有 ${recorder.unknownSessions} 个会话的金额无法计算（模型不在价表里）`, action: '查看黑匣子' })
+    tips.push({ level: 'info', text: tr(`今天有 ${recorder.unknownSessions} 个会话的金额无法计算（模型不在价表里）`, `${recorder.unknownSessions} session(s) today have unknown cost (model not in the price table)`), action: tr('查看黑匣子', 'Open Black Box') })
   }
   if (!recorder.ok || !fuel.ok || !hangar.ok) {
     const missing = [
-      !recorder.ok ? '黑匣子' : null,
-      !fuel.ok ? '航油' : null,
-      !hangar.ok ? '机库' : null,
+      !recorder.ok ? tr('黑匣子', 'Black Box') : null,
+      !fuel.ok ? tr('航油', 'Fuel') : null,
+      !hangar.ok ? tr('机库', 'Hangar') : null,
     ].filter(Boolean)
-    tips.push({ level: 'info', text: `未安装：${missing.join(' / ')}（其它模块照常工作）`, action: '查看安装' })
+    tips.push({ level: 'info', text: tr(`未安装：${missing.join(' / ')}（其它模块照常工作）`, `Not installed: ${missing.join(' / ')} (other modules keep working)`), action: tr('查看安装', 'How to install') })
   }
 
   return tips
 }
 
-function headlineOf({ recorder, fuel, hangar }) {
-  if (!recorder.ok && !fuel.ok && !hangar.ok) return '三件套都没装：现在只能看到一个空港的壳'
+function headlineOf({ recorder, fuel, hangar }, lang) {
+  const tr = translator(lang)
+  const en = /^en/i.test(String(lang || ''))
+  const open = en ? ', ' : '，'
+  const end = en ? '.' : '。'
+
+  if (!recorder.ok && !fuel.ok && !hangar.ok) {
+    return tr('三件套都没装：现在只能看到一个空港的壳', 'None of the three stations is installed — Skyport is just an empty shell')
+  }
 
   const parts = []
   if (recorder.ok) {
-    if (recorder.todaySessions === 0) parts.push('今天还没有会话记录')
-    else if (recorder.todayKnown === 0) parts.push(`今天 ${recorder.todaySessions} 个会话，金额暂时未知`)
-    else parts.push(`今天 ${recorder.todaySessions} 个会话花了 ${money(recorder.todayAmount, recorder.todayCurrency)}`)
+    if (recorder.todaySessions === 0) parts.push(tr('今天还没有会话记录', 'no sessions today yet'))
+    else if (recorder.todayKnown === 0) parts.push(tr(`今天 ${recorder.todaySessions} 个会话，金额暂时未知`, `${recorder.todaySessions} session(s) today, cost still unknown`))
+    else parts.push(tr(`今天 ${recorder.todaySessions} 个会话花了 ${money(recorder.todayAmount, recorder.todayCurrency)}`, `${recorder.todaySessions} session(s) today, ${money(recorder.todayAmount, recorder.todayCurrency)} spent`))
   }
   if (fuel.ok && fuel.limit !== null) {
-    parts.push(`本周期额度用了 ${pct(fuel.ratio)}（剩 ${money(fuel.remaining, fuel.currency)}）`)
+    parts.push(tr(`本周期额度用了 ${pct(fuel.ratio)}（剩 ${money(fuel.remaining, fuel.currency)}）`, `budget used ${pct(fuel.ratio)} this period (${money(fuel.remaining, fuel.currency)} left)`))
   } else if (fuel.ok) {
-    parts.push('预算未设置')
+    parts.push(tr('预算未设置', 'no budget set'))
   }
   if (hangar.ok) {
-    parts.push(hangar.count > 0 ? `机库有 ${hangar.count} 份备份` : '机库为空')
+    parts.push(hangar.count > 0 ? tr(`机库有 ${hangar.count} 份备份`, `${hangar.count} snapshot(s) in Hangar`) : tr('机库为空', 'Hangar is empty'))
   }
-  return parts.join('，') + '。'
+  return parts.join(open) + end
 }
 
 /**
@@ -236,8 +256,8 @@ export function collectSummary(sources = {}) {
   return {
     generatedAt: now,
     modules,
-    tips: advise(modules),
-    headline: headlineOf(modules),
+    tips: advise(modules, sources.lang),
+    headline: headlineOf(modules, sources.lang),
   }
 }
 

@@ -48,7 +48,7 @@ export function apply(ctx, config = {}) {
   bind('quota', 'quota')
   bind('vault', 'vault')
 
-  const collect = (at) => collectSummary({ ...services, now: at })
+  const collect = (at, lang) => collectSummary({ ...services, now: at, lang })
   const api = createApi({ collect, now })
   const route = {
     kind: 'prefix',

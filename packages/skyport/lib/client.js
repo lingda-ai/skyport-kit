@@ -35,6 +35,7 @@ window.__ModuleLoader__.load({
         backups: '机库备份',
         notSet: '未设置',
         notInstalled: '未安装',
+        online: '在线',
         savedToday: '缓存已省 {v}',
         noLimit: '设一个额度后，到线才会提醒或降级',
         remaining: '剩 {v}',
@@ -62,6 +63,7 @@ window.__ModuleLoader__.load({
         backups: 'Snapshots',
         notSet: 'not set',
         notInstalled: 'not installed',
+        online: 'online',
         savedToday: 'saved {v}',
         noLimit: 'Set a budget to get warnings or downgrades',
         remaining: '{v} left',
@@ -80,6 +82,7 @@ window.__ModuleLoader__.load({
     }
 
     let T = DICT.zh
+    let LANG = 'zh'   // 服务端那句 headline 也要跟着语言走
 
     function getService(ctx, name) {
       try {
@@ -90,17 +93,97 @@ window.__ModuleLoader__.load({
       }
     }
 
+    // 语言策略：跟随宿主，中文兜底。
+    // 1) localStorage 显式覆盖（运维/调试用，优先级最高）
+    // 2) 宿主 locale 服务快照（0.2.x 的 ctx.locale.getSnapshot().active，用户在设置里切语言即生效）
+    // 3) <html lang>（宿主会把当前语言同步到文档上）
+    // 4) navigator.language（浏览器语言）
+    // 5) 都判不出来 → 中文（套件主用户是中国团队）
+    // 只支持 zh / en 两本字典，其它语种一律回落英文，避免中文正文混进日/法界面。
+    function serviceOf(ctx, name) {
+      try {
+        if (ctx && typeof ctx.get === 'function') {
+          const value = ctx.get(name)
+          if (value) return value
+        }
+      } catch { /* 服务未注册 */ }
+      try { return (ctx && ctx[name]) || null } catch { return null }
+    }
+
+    function hostLocaleId(ctx) {
+      const svc = serviceOf(ctx, 'locale')
+      if (!svc) return ''
+      try {
+        if (typeof svc.getSnapshot === 'function') {
+          const snap = svc.getSnapshot()
+          if (snap && (snap.active || snap.id)) return String(snap.active || snap.id)
+        }
+        if (typeof svc.id === 'string') return svc.id
+        if (typeof svc.getLocale === 'function') {
+          const value = svc.getLocale()
+          if (typeof value === 'string') return value
+          if (value && value.id) return String(value.id)
+        }
+      } catch { /* 快照读失败就往下走 */ }
+      return ''
+    }
+
+    function pickLocale(id) {
+      if (!id) return ''
+      return /^zh/i.test(id) ? 'zh' : 'en'
+    }
+
     function detectLocale(ctx) {
-      let id = ''
+      let override = ''
       try {
         for (const key of ['dsh.locale', 'dsh-locale', 'locale']) {
           const value = localStorage.getItem(key)
-          if (value) { id = value; break }
+          if (value) { override = value; break }
         }
-      } catch { id = '' }
-      // 套件文案默认中文：宿主 UI 的 lang / navigator.language 不再决定面板语言，
-      // 否则英文系统上会出现"英文标签 + 中文正文"的混排。需要英文时显式设置 localStorage 的 dsh.locale=en。
-      return /^en/i.test(id) ? 'en' : 'zh'
+      } catch { override = '' }
+      if (override) return pickLocale(override)
+
+      const host = hostLocaleId(ctx)
+      if (host) return pickLocale(host)
+
+      let docLang = ''
+      try { docLang = (document.documentElement && document.documentElement.lang) || document.lang || '' } catch { docLang = '' }
+      if (docLang) return pickLocale(docLang)
+
+      let navLang = ''
+      try { navLang = navigator.language || '' } catch { navLang = '' }
+      if (navLang) return pickLocale(navLang)
+
+      return 'zh'
+    }
+
+    // 宿主切语言不必重开页面：订阅 locale 变更 → 重算 T → 通知已挂载的面板重渲染
+    const localeListeners = new Set()
+    function useLocaleTick() {
+      const [, setTick] = useState(0)
+      useEffect(() => {
+        const listener = () => setTick((n) => n + 1)
+        localeListeners.add(listener)
+        return () => { localeListeners.delete(listener) }
+      }, [])
+    }
+
+    function followHostLocale(ctx) {
+      const svc = serviceOf(ctx, 'locale')
+      if (!svc || typeof svc.subscribe !== 'function') return
+      const refresh = () => {
+        T = DICT[detectLocale(ctx)] || DICT.zh
+        LANG = detectLocale(ctx)
+        for (const listener of [...localeListeners]) {
+          try { listener() } catch { /* 面板已卸载 */ }
+        }
+      }
+      try {
+        ctx.effect(() => svc.subscribe(refresh), 'locale: follow host locale')
+      } catch {
+        const off = svc.subscribe(refresh)
+        if (typeof off === 'function' && typeof ctx.on === 'function') ctx.on('dispose', off)
+      }
     }
     // 备份 id 是 20261129-230801 这种机器时间戳，界面上换成 11/29 23:08
     function stampLabel(id) {
@@ -134,7 +217,7 @@ window.__ModuleLoader__.load({
     }
 
     async function getJson(signal) {
-      const response = await fetch(API + '?summary=1', { signal, headers: { accept: 'application/json' } })
+      const response = await fetch(API + '?summary=1&lang=' + LANG, { signal, headers: { accept: 'application/json' } })
       if (!response.ok) throw new Error('HTTP ' + response.status)
       const data = await response.json()
       if (!data || data.ok !== true) throw new Error((data && data.error) || '汇总失败')
@@ -162,6 +245,7 @@ window.__ModuleLoader__.load({
     }
 
     function Panel() {
+      useLocaleTick()
       const [data, setData] = useState(null)
       const [error, setError] = useState(null)
       const [loading, setLoading] = useState(true)
@@ -187,7 +271,7 @@ window.__ModuleLoader__.load({
             setLoading(false)
           })
         return () => controller.abort()
-      }, [tick])
+      }, [tick, LANG])
 
       const refresh = useCallback(() => setTick((n) => n + 1), [])
 
@@ -322,12 +406,13 @@ window.__ModuleLoader__.load({
               background: installed ? C.green : '#d5dbe4',
             },
           }),
-          installed ? '在线' : T.notInstalled))),
+          installed ? T.online : T.notInstalled))),
           h('div', { style: { marginTop: 6, fontSize: 10.5, color: C.t4 } }, T.entryHint)))
     }
 
     function makeTitle() {
       return function Title() {
+        useLocaleTick()
         return h('span', { style: { fontSize: 12, fontWeight: 600, color: C.t1 } }, T.title)
       }
     }
@@ -335,6 +420,8 @@ window.__ModuleLoader__.load({
     function apply(ctx) {
       if (!ctx) return
       T = DICT[detectLocale(ctx)] || DICT.zh
+      LANG = detectLocale(ctx)
+      followHostLocale(ctx)
 
       const tabs = getService(ctx, 'sidebarRightTabs')
       const slots = getService(ctx, 'slots')
@@ -381,7 +468,7 @@ window.__ModuleLoader__.load({
     return {
       inject: ['sidebarRightTabs'],
       apply,
-      __test: { money, pct, fillOf, detectLocale, DICT, apply },
+      __test: { money, pct, fillOf, detectLocale, hostLocaleId, pickLocale, DICT, apply },
     }
   },
 })

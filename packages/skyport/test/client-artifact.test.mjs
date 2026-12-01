@@ -88,7 +88,7 @@ test('右栏 tab：priority=extension、guide 是数组', () => {
 })
 
 test('HTTP 只读：summary 可读，POST 拒绝', () => {
-  const api = createApi({ collect: (at) => collectSummary({ now: at }), now: () => 1 })
+  const api = createApi({ collect: (at, lang) => collectSummary({ now: at, lang }), now: () => 1 })
   const make = () => ({ out: null, writeHead() {}, end(text) { this.out = JSON.parse(text) } })
 
   const ok = make()

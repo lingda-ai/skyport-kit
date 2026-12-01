@@ -2,8 +2,8 @@ export const API_PREFIX = '/dsh-skyport/api'
 
 export function createApi({ collect, now = () => Date.now() }) {
   return {
-    summary() {
-      const summary = collect(now())
+    summary(lang) {
+      const summary = collect(now(), lang)
       return { ok: true, ...summary }
     },
   }
@@ -33,7 +33,7 @@ export function handleRequest(api, req, res) {
   }
   if (url.searchParams.has('summary') || url.search === '') {
     try {
-      send(api.summary())
+      send(api.summary(url.searchParams.get('lang') || 'zh'))
     } catch (error) {
       send({ ok: false, error: error instanceof Error ? error.message : String(error) }, 500)
     }
