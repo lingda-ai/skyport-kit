@@ -1,6 +1,6 @@
 {
   "name": "@lingda-ai/dsh-plugin-skyport",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "description": "空港总览：一张面板看懂今天花了多少、本周期预算还剩多少、机库能不能退回。消费黑匣子/航油/机库的只读服务，缺哪个就显示未安装，不假装有数据。",
   "keywords": [
     "dsh",
@@ -63,7 +63,7 @@
     "catalog": {
       "category": "other",
       "summary": {
-        "en": "Skyport is the dashboard of the suite: today's spend, budget left this period, and whether your config can be rolled back — in one panel. It reads the read-only services of Recorder, Fuel and Hangar; anything not installed shows as such instead of faking numbers.",
+        "en": "Skyport is the suite's dashboard: today's spend, budget left this period, and whether the config can be rolled back — one panel, and no fake numbers when a module is missing.",
         "zh": "空港总览：今天花了多少、本周期预算还剩多少、配置能不能退回，一屏看完。只读消费黑匣子/航油/机库的服务，没装的模块明确显示「未安装」，不编数。"
       },
       "capabilities": [
