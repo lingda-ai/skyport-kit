@@ -22,6 +22,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # 关掉 checkout 留下的 GITHUB_TOKEN extraheader：它只对合仓有效，
+          # 会盖掉 URL 里的 MIRROR_TOKEN，推镜像仓时被判 403。
+          persist-credentials: false
 
       - uses: actions/setup-node@v4
         with:
@@ -59,6 +63,13 @@ jobs:
             work="/tmp/mirror-$pkg"
             rm -rf "$work"
             git clone --depth 1 "https://x-access-token:${MIRROR_TOKEN}@github.com/lingda-ai/${repo}.git" "$work"
+
+            # 先干跑一次 push：令牌缺 contents:write 时在这里报清楚，
+            # 而不是等同步完才发现推不上去。
+            if ! git -C "$work" push --dry-run origin HEAD:main >/dev/null 2>&1; then
+              echo "::error::MIRROR_TOKEN 对 ${repo} 没有写权限（细粒度 PAT 需勾选该仓 Contents: Read and write）"
+              exit 1
+            fi
 
             # 只同步代码与元数据；README、.git、.github 保留镜像仓自己的
             rsync -a --delete \
