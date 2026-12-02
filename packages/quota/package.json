@@ -18,7 +18,7 @@
     "type": "git",
     "url": "git+https://github.com/lingda-ai/dsh-plugin-quota.git"
   },
-  "homepage": "https://github.com/lingda-ai/skyport-kit/tree/main/packages/quota",
+  "homepage": "https://github.com/lingda-ai/dsh-plugin-quota#readme",
   "bugs": {
     "url": "https://github.com/lingda-ai/dsh-plugin-quota/issues"
   },

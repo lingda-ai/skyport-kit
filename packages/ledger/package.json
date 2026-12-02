@@ -13,7 +13,7 @@
     "deepseek-harness"
   ],
   "author": "LingDaAi",
-  "homepage": "https://github.com/lingda-ai/skyport-kit/tree/main/packages/ledger",
+  "homepage": "https://github.com/lingda-ai/dsh-plugin-ledger#readme",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/lingda-ai/dsh-plugin-ledger.git"

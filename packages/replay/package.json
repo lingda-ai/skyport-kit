@@ -15,7 +15,7 @@
     "cost"
   ],
   "author": "LingDaAi",
-  "homepage": "https://github.com/lingda-ai/skyport-kit/tree/main/packages/replay",
+  "homepage": "https://github.com/lingda-ai/dsh-plugin-replay#readme",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/lingda-ai/dsh-plugin-replay.git"
