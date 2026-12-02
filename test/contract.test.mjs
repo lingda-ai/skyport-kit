@@ -65,3 +65,29 @@ test('元包把五个面板都装上，且 patch 与依赖一一对应', () => {
     assert.equal(pkg.license, 'Apache-2.0')
     assert.match(read('packages/skyport-kit/LICENSE'), /END OF TERMS AND CONDITIONS/)
 })
+
+/**
+ * 市场收录的三条硬门 —— dsh-plugin.org 与 dsh-plugin-shop 都是按这三条判的，
+ * 任一不满足就是 404 或 invalid-catalog。写成断言，比写进文档管用。
+ */
+test('每个包的 repository 指回自己的镜像仓（hub 按此绑定 npm 包）', () => {
+    for (const p of ['tower', 'ledger', 'replay', 'quota', 'vault', 'skyport']) {
+        const pkg = JSON.parse(read(`packages/${p}/package.json`))
+        const expected = p === 'tower' ? 'dsh-plugin-tower' : `dsh-plugin-${p}`
+        const url = (pkg.repository || {}).url || ''
+        assert.equal(url, `git+https://github.com/lingda-ai/${expected}.git`,
+            `${p} 的 repository 必须是 ${expected}，指向合仓会让 hub 判为不存在`)
+        assert.equal((pkg.repository || {}).directory, undefined, `${p} 带 directory 字段 hub 不认`)
+    }
+})
+
+test('catalog 摘要不超过 200 字符、分类在允许集合内', () => {
+    const allowed = new Set(['tool', 'provider', 'ui', 'workflow', 'integration', 'theme', 'other'])
+    for (const p of ['tower', 'ledger', 'replay', 'quota', 'vault', 'skyport']) {
+        const catalog = JSON.parse(read(`packages/${p}/package.json`)).dsh?.catalog || {}
+        const en = catalog.summary?.en || ''
+        assert.ok(en.length > 0, `${p} 缺 summary.en，市场会判 no-summary`)
+        assert.ok(en.length <= 200, `${p} 的 summary.en 有 ${en.length} 字符，市场硬上限 200（超了判 invalid-catalog）`)
+        assert.ok(allowed.has(catalog.category), `${p} 的 category=${catalog.category} 不在允许集合内`)
+    }
+})

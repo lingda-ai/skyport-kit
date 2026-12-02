@@ -1,0 +1,103 @@
+name: mirror
+
+# 合仓是唯一源码，六个单仓是只读镜像。
+# 触发后把 packages/* 同步到对应镜像仓，保证 hub/市场按仓库根 package.json
+# 核对 npm 版本时永远对得上。镜像仓不要手改，改了会在下次同步被覆盖。
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'packages/**'
+      - 'pnpm-workspace.yaml'
+      - '.github/workflows/mirror.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: mirror-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: 安装依赖并构建客户端产物
+        run: |
+          corepack enable
+          pnpm install --frozen-lockfile || pnpm install
+          pnpm -r --if-present run build:client
+
+      - name: 同步到镜像仓
+        env:
+          MIRROR_TOKEN: ${{ secrets.MIRROR_TOKEN }}
+          SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          if [ -z "${MIRROR_TOKEN:-}" ]; then
+            echo "::error::缺少 secrets.MIRROR_TOKEN（细粒度 PAT，仅需六个镜像仓的 contents:write）"
+            exit 1
+          fi
+
+          # 包目录 -> 镜像仓
+          declare -A REPOS=(
+            [skyport]=dsh-plugin-skyport
+            [replay]=dsh-plugin-replay
+            [quota]=dsh-plugin-quota
+            [vault]=dsh-plugin-vault
+            [ledger]=dsh-plugin-ledger
+            [tower]=dsh-plugin-tower
+          )
+
+          for pkg in "${!REPOS[@]}"; do
+            repo="${REPOS[$pkg]}"
+            work="/tmp/mirror-$pkg"
+            rm -rf "$work"
+            git clone --depth 1 "https://x-access-token:${MIRROR_TOKEN}@github.com/lingda-ai/${repo}.git" "$work"
+
+            # 只同步代码与元数据；README、.git、.github 保留镜像仓自己的
+            rsync -a --delete \
+              --exclude '.git' --exclude '.github' --exclude 'node_modules' \
+              --exclude 'README.md' --exclude 'package.json' \
+              "packages/$pkg/" "$work/"
+
+            # package.json 用合仓的版本/摘要，但地址类字段必须指回镜像仓本身，
+            # 否则 hub 绑定 npm 包时会解析到合仓路径而判为不存在。
+            node - "$pkg" "$repo" "$work" <<'NODE'
+          const fs = require('node:fs')
+          const [, , pkgDir, repo, work] = process.argv
+          const mono = JSON.parse(fs.readFileSync(`packages/${pkgDir}/package.json`, 'utf8'))
+          const mirror = JSON.parse(fs.readFileSync(`${work}/package.json`, 'utf8'))
+          mono.homepage = `https://github.com/lingda-ai/${repo}#readme`
+          mono.bugs = { ...(mono.bugs || {}), url: `https://github.com/lingda-ai/${repo}/issues` }
+          mono.repository = { ...(mono.repository || {}), type: 'git', url: `git+https://github.com/lingda-ai/${repo}.git` }
+          delete mono.repository.directory
+          // 镜像仓已有的其余私有字段（如 publishConfig）不要被合仓覆盖时丢
+          const merged = { ...mirror, ...mono }
+          fs.writeFileSync(`${work}/package.json`, JSON.stringify(merged, null, 2) + '\n')
+          NODE
+
+            # 收录声明只存在于镜像仓 README；缺了就同步失败，而不是悄悄发版
+            if ! grep -qF '本项目授权 [DSH Plugin](https://dsh-plugin.org/) 收录本仓库，并在该站展示插件信息。' "$work/README.md"; then
+              echo "::error::$repo 的 README 缺少逐字收录声明，hub 不会收录"
+              exit 1
+            fi
+
+            cd "$work"
+            git config user.name 'lingda-mirror-bot'
+            git config user.email 'bot@lingda.ai'
+            git add -A
+            if git diff --cached --quiet; then
+              echo "::notice::$repo 无变化，跳过"
+              continue
+            fi
+            git commit -q -m "sync: 从 lingda-ai/skyport-kit@${SHA:0:7} 自动同步（合仓为唯一源码）"
+            git push origin HEAD:main
+            echo "::notice::$repo <- skyport-kit@${SHA:0:7}"
+            cd - >/dev/null
+          done
