@@ -89,5 +89,9 @@ test('catalog 摘要不超过 200 字符、分类在允许集合内', () => {
         assert.ok(en.length > 0, `${p} 缺 summary.en，市场会判 no-summary`)
         assert.ok(en.length <= 200, `${p} 的 summary.en 有 ${en.length} 字符，市场硬上限 200（超了判 invalid-catalog）`)
         assert.ok(allowed.has(catalog.category), `${p} 的 category=${catalog.category} 不在允许集合内`)
+        assert.notEqual(catalog.category, 'other',
+            `${p} 落进「其他」分类就没法按分类被搜到；市场七个类里挑最接近的一个，别偷懒填 other`)
+        const zh = catalog.summary?.zh || ''
+        assert.ok(zh.length > 0 && zh.length <= 200, `${p} 的 summary.zh 长度 ${zh.length} 超限或缺席`)
     }
 })
