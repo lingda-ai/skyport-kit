@@ -1515,7 +1515,7 @@ window.__ModuleLoader__.load({
             )
             // 会话头徽章：不打开面板也能看到本会话成本；宿主没声明这个 seat 时静默不挂
             disposeHeader = slots.inject(SEAT_HEADER, () =>
-              slots.register({ name: SEAT_HEADER, key: `${LEDGER_ID}.header` }, makeHeaderBadge(React, fetchView)),
+              slots.register({ name: SEAT_HEADER, key: `${LEDGER_ID}.header`, id: `${LEDGER_ID}.header` }, makeHeaderBadge(React, fetchView)),
             )
           } catch (error) {
             // seat 名对不上、权限不足、host 版本差异：只丢面板正文，tab 仍在
