@@ -74,6 +74,12 @@
         "local-endpoint",
         "dsh-client-ui-sidebar-right"
       ]
+    },
+    "compatibility": {
+      "dsh": ">=0.2.2-rc.5 <0.3.0-0",
+      "dshReleases": {
+        "0.2.2-rc.5": "compatible"
+      }
     }
   },
   "scripts": {

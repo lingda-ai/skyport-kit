@@ -9,18 +9,36 @@
     "directory": "packages/skyport-kit"
   },
   "homepage": "https://github.com/lingda-ai/skyport-kit/tree/main/packages/skyport-kit",
-  "keywords": ["dsh-plugin", "deepseek-harness", "skyport", "observability", "cost"],
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "skyport",
+    "observability",
+    "cost"
+  ],
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
+    },
+    "compatibility": {
+      "dsh": ">=0.2.2-rc.5 <0.3.0-0",
+      "dshReleases": {
+        "0.2.2-rc.5": "compatible"
+      }
     }
   },
   "exports": {
     "./cordis.patch.yml": "./cordis.patch.yml",
     "./package.json": "./package.json"
   },
-  "files": ["cordis.patch.yml", "README.md", "LICENSE"],
-  "engines": { "node": ">=22.6" },
+  "files": [
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22.6"
+  },
   "dependencies": {
     "@lingda-ai/dsh-plugin-replay": "workspace:^",
     "@lingda-ai/dsh-plugin-quota": "workspace:^",
