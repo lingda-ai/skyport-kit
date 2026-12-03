@@ -1,6 +1,6 @@
 {
   "name": "@lingda-ai/dsh-plugin-skyport",
-  "version": "0.1.9",
+  "version": "0.1.10",
   "description": "空港总览：一张面板看懂今天花了多少、本周期预算还剩多少、机库能不能退回。消费黑匣子/航油/机库的只读服务，缺哪个就显示未安装，不假装有数据。",
   "keywords": [
     "dsh",
