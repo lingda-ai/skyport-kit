@@ -1563,6 +1563,7 @@ window.__ModuleLoader__.load({
       formatClock,
       shortId,
       sourceLabel,
+      formatBadgeAmount,
     }
     //#endregion
 

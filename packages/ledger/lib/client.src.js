@@ -254,7 +254,7 @@ function stringifyError(error) {
  * 徽章金额。分位以下不能四舍五入成 0.00——小额会话正好是"值不值得继续"的信号。
  * 大于 1 元保留两位，小额按量级多给到三/四位并去掉尾零。
  */
-function formatBadgeAmount(amount) {
+export function formatBadgeAmount(amount) {
   if (amount >= 1) return amount.toFixed(2)
   if (amount >= 0.01) return amount.toFixed(3).replace(/0+$/, '').replace(/\.$/, '')
   return amount.toFixed(4).replace(/0+$/, '').replace(/\.$/, '')
@@ -411,4 +411,5 @@ export const __internal = {
   formatClock,
   shortId,
   sourceLabel,
+  formatBadgeAmount,
 }
