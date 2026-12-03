@@ -69,6 +69,16 @@ dsh plugin --profile web add @lingda-ai/dsh-plugin-ledger --registry https://reg
 **4. 压缩省下的上下文只报 token，不折钱。**
 省下的 token 属命中还是未命中无法可靠推断，硬乘单价就是编数字。
 
+## 权限门拦截周报
+
+机器装了 `dsh-perm-gate` 且接了 Hub 的权限门联动时（见 hublink 0.2.2+），ledger 可以把 Hub 的判定聚合渲染成一份周报：
+
+```bash
+node lib/gate-report.mjs --hub https://hub.example.com/agentops/api/openapi --key <机器密钥> --days 7 --out 权限门周报.md
+```
+
+周报只有聚合数字（放行/问人/拦截、命中的规则名与次数），不含命令原文——可以放心贴群里。机器密钥就是 hublink 纳管时下发的那把，只存在本机凭证文件里。
+
 ## 设置
 
 ```yaml
