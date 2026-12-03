@@ -114,3 +114,25 @@ test('过期分片被 prune 删除（按 mtime，不读内容）', () => {
   const removed = store.prune()
   assert.equal(removed, 0, '新文件不该被删')
 })
+
+test('收场后又追加 span：会话应重新算作未收场，旧 sum 不能让面板读成旧值', () => {
+  const store = tempStore()
+  store.append('s1', [span({ at: 1000, cost: { amount: 0.01, currency: 'CNY' } })])
+  store.flush()
+  store.writeSum('s1', {
+    at: 2000, title: '重启后被续写', cwdName: 'workspace',
+    startedAt: 1000, endedAt: 2000, turns: 1, steps: 1, calls: 1, failures: 0,
+    cost: { amount: 0.01, currency: 'CNY', knownEntries: 1, unknownEntries: 0 },
+    saved: { amount: 0, currency: 'CNY' }, tokens: null, outcome: 'completed',
+  })
+  // 宿主重启后同一会话继续产生调用：sum 被追加的 span "顶掉"
+  store.append('s1', [span({ at: 3000, turn: 2, cost: { amount: 0.02, currency: 'CNY' } })])
+  store.flush()
+  const list = store.listSessions({ limit: 5 })
+  assert.equal(list[0].closed, false)
+  assert.equal(list[0].cost, null)
+  const read = store.read('s1')
+  assert.equal(read.sum, null)
+  const summary = store.summarize('s1')
+  assert.equal(Number(summary.totals.cost.amount.toFixed(6)), 0.03)
+})

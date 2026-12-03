@@ -657,16 +657,22 @@ window.__ModuleLoader__.load({
       }, [summaryRows])
 
       const sumCost = useMemo(() => {
-        if (timeline && timeline.sum && timeline.sum.cost) return timeline.sum.cost
+        // sum 行的金额可能是 null（未收场会话或旧口径）：不能因为对象存在就把 '—' 当成结论，
+        // 有逐条金额时用逐条合计兜底。
+        const sum = timeline && timeline.sum && timeline.sum.cost
+        if (sum && Number.isFinite(sum.amount)) return sum
         if (derived.known > 0) {
           return { amount: derived.amount, currency: 'CNY', knownEntries: derived.known, unknownEntries: derived.unknown, derived: true }
         }
         if (current && current.cost) return current.cost
         return null
       }, [timeline, current, derived])
-      const sumSaved = (timeline && timeline.sum && timeline.sum.saved)
-        || (current && current.saved)
-        || (derived.savedKnown ? { amount: derived.saved, currency: 'CNY' } : null)
+      const sumSaved = (() => {
+        const s = timeline && timeline.sum && timeline.sum.saved
+        if (s && Number.isFinite(s.amount) && s.amount > 0) return s
+        if (current && current.saved && Number.isFinite(current.saved.amount) && current.saved.amount > 0) return current.saved
+        return derived.savedKnown ? { amount: derived.saved, currency: 'CNY' } : null
+      })()
       const stepCount = (timeline && timeline.total) || (current && current.steps) || 0
       const failCount = summaryRows.filter((row) => row.op === 'tool.call' && row.ok === false).length
 

@@ -213,7 +213,12 @@ export function createReplayStore(options = {}) {
       }
       if (row?.t === 'sum') sum = row
       else if (row?.t === 'trunc') truncated = true
-      else if (row?.t === 'span') spans.push(row)
+      else if (row?.t === 'span') {
+        spans.push(row)
+        // 收场后又追加了 span，说明这个会话被重新打开过：
+        // 旧的 sum 不再是"最终状态"，否则面板会把它当成已收场、金额读成旧值。
+        sum = null
+      }
     }
     return { spans, sum, truncated, skipped }
   }
@@ -362,14 +367,13 @@ export function createReplayStore(options = {}) {
         tail = ''
       }
       const lines = tail.split('\n').filter((line) => line.trim().length > 0)
+      // 只有**最后一行**是 sum 才算收场；中间出现过 sum 但后面又有 span 的，是重新打开的会话。
       let sum = null
       for (let i = lines.length - 1; i >= 0; i -= 1) {
         try {
           const row = JSON.parse(lines[i])
-          if (row?.t === 'sum') {
-            sum = row
-            break
-          }
+          if (row?.t === 'sum') sum = row
+          break
         } catch {}
       }
       const sid = (sum?.sid ?? file.path.split('/').pop().replace(/\.jsonl$/, ''))
