@@ -1,6 +1,6 @@
 {
   "name": "dsh-plugin-tower",
-  "version": "0.12.3",
+  "version": "0.12.4",
   "description": "Tower: a local control tower for live agents in the right sidebar — goals, background jobs, schedules and the interventions they need.",
   "author": "LingDaAi (lingda-ai)",
   "repository": {
@@ -41,7 +41,11 @@
     "supervision",
     "goal",
     "orchestration",
-    "sidebar"
+    "sidebar",
+    "fleet",
+    "multi-machine",
+    "approval",
+    "ops"
   ],
   "license": "Apache-2.0",
   "publishConfig": {
@@ -64,8 +68,8 @@
     "catalog": {
       "category": "workflow",
       "summary": {
-        "en": "Tower keeps every DSH session and background job on one screen: what is running, what is blocked, what waits for you — and lets you act in place.",
-        "zh": "塔台：一屏看清在飞、卡住、待处置的会话与后台作业，并就地放行、暂停、终止。"
+        "en": "Fleet ops console (codename Tower): one screen for which machines run agents, who is stuck, who awaits approval — approve or deny in place.",
+        "zh": "多机 Agent 值守台（代号 Tower）：一屏看清哪些机器在跑 Agent、谁卡住、谁在等你放行，并就地批准或拒绝。"
       },
       "capabilities": [
         "session",

@@ -2,7 +2,7 @@
 
 [![verify](https://github.com/lingda-ai/dsh-plugin-tower/actions/workflows/verify.yml/badge.svg)](https://github.com/lingda-ai/dsh-plugin-tower/actions/workflows/verify.yml)
 
-DSH 右侧栏的 **Agent 运行值守台**：一屏看清谁在飞、谁卡住、谁等你，并就地放行。
+DSH 右侧栏的 **Agent 值守台**（代号「塔台 / Tower」）：一屏看清哪个机器在跑、谁卡住、谁等你放行，并就地批准。
 
 > 适合同时开多个会话、或用「目标 / 后台作业 / 定时任务」让 agent 自己干活的人。
 >

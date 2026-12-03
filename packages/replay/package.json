@@ -1,6 +1,6 @@
 {
   "name": "@lingda-ai/dsh-plugin-replay",
-  "version": "0.1.14",
+  "version": "0.1.15",
   "license": "Apache-2.0",
   "type": "module",
   "description": "黑匣子：DSH 会话回放。把一次会话还原成时间轴上的每一步——做了什么、花了多少、成没成——并给出按工具与模型的花钱热点。只记结构不记内容，默认全本地，零运行时依赖。",
@@ -12,7 +12,9 @@
     "session-replay",
     "observability",
     "trace",
-    "cost"
+    "cost",
+    "audit",
+    "cost-hotspot"
   ],
   "author": "LingDaAi",
   "homepage": "https://github.com/lingda-ai/dsh-plugin-replay#readme",
@@ -59,8 +61,8 @@
     "catalog": {
       "category": "ui",
       "summary": {
-        "en": "Blackbox: session replay for DeepSeek Harness. Rebuilds a session as a timeline — what ran, what it cost, whether it failed — plus cost hotspots by tool and model. Structure only, local by default.",
-        "zh": "黑匣子：DSH 会话回放。把一次会话还原成逐步时间轴——做了什么、花了多少、成没成，并给出按工具与模型的花钱热点。只记结构不记内容，默认全本地。"
+        "en": "Session replay and cost hotspots (codename Blackbox): rebuild a session as a timeline — what ran, what it cost, whether it failed — with cost hotspots by tool and model.",
+        "zh": "会话回放与成本热点（代号 Blackbox）：把一次会话还原成时间轴——做了什么、花了多少、成没成，并按工具与模型标出成本热点。只记结构，不记内容。"
       },
       "capabilities": [
         "session",
