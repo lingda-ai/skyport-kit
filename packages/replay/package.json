@@ -59,7 +59,7 @@
       ]
     },
     "catalog": {
-      "category": "ui",
+      "category": "interface",
       "summary": {
         "en": "Session replay and cost hotspots (codename Blackbox): rebuild a session as a timeline — what ran, what it cost, whether it failed — with cost hotspots by tool and model.",
         "zh": "会话回放与成本热点（代号 Blackbox）：把一次会话还原成时间轴——做了什么、花了多少、成没成，并按工具与模型标出成本热点。只记结构，不记内容。"
