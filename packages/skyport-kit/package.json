@@ -1,14 +1,13 @@
 {
   "name": "@lingda-ai/dsh-plugin-skyport-kit",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "空港套件：一条命令装齐五个面板（空港 / 黑匣子 / 航油 / 机库 / 账本）",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/lingda-ai/skyport-kit.git",
-    "directory": "packages/skyport-kit"
+    "url": "git+https://github.com/lingda-ai/dsh-plugin-skyport-kit.git"
   },
-  "homepage": "https://github.com/lingda-ai/skyport-kit/tree/main/packages/skyport-kit",
+  "homepage": "https://github.com/lingda-ai/dsh-plugin-skyport-kit#readme",
   "keywords": [
     "dsh-plugin",
     "deepseek-harness",
