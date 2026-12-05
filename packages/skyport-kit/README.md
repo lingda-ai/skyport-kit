@@ -13,7 +13,7 @@
 ## 安装（一条命令）
 
 ```bash
-dsh plugin add @lingda-ai/dsh-plugin-skyport-kit
+dsh plugin --profile web add @lingda-ai/dsh-plugin-skyport-kit
 ```
 
 然后正常启动 DSH（web profile 直接用 `dsh --profile <名字> --no-open --port <端口>`），
@@ -44,5 +44,6 @@ Apache-2.0，全文见 `LICENSE`。源码在同仓 `packages/*`；本包只提�
 
 ## 收录
 
-本插件按 [dsh-plugin.org](https://dsh-plugin.org/) 的收录要求提交：仓库公开、带 `dsh-plugin` topic、
-README 含授权声明、包内 `package.json` 带名称与版本。授权在 [dsh-plugin.org](https://dsh-plugin.org/) 展示与分发本插件元数据。
+本项目授权 [DSH Plugin](https://dsh-plugin.org/) 收录本仓库，并在该站展示插件信息。
+
+This project authorizes [DSH Plugin](https://dsh-plugin.org/) to list this repository and display its plugin information.

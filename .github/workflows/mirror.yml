@@ -53,6 +53,7 @@ jobs:
             [vault]=dsh-plugin-vault
             [ledger]=dsh-plugin-ledger
             [tower]=dsh-plugin-tower
+            [skyport-kit]=dsh-plugin-skyport-kit
           )
 
           for pkg in "${!REPOS[@]}"; do
