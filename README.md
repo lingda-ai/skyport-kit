@@ -18,10 +18,24 @@ DSH（DeepSeek Harness）机器侧单机面板合集。装在每台机器的 DSH
 
 ## 装完长什么样
 
-![空港套件五个面板在 DSH Desktop 里的位置](docs/assets/panel-map.png)
+右栏展开后是这五个入口：
 
-> 布局示意：左栏账本与航油，主区域空港驾驶舱，任务详情里是黑匣子，设置页是机库。真实渲染随版本与窗口宽度调整。
-> 真实渲染见 [账本仓库的实拍图](https://github.com/lingda-ai/dsh-plugin-ledger#readme)。
+![五个面板入口](docs/assets/panel-rail.png)
+
+<table>
+<tr>
+<td width="50%"><img src="docs/assets/panel-ledger.png" width="360"><br><sub>账本：2 次调用 ¥0.0124，缓存命中 50%，省下 ¥0.0115</sub></td>
+<td width="50%"><img src="docs/assets/panel-skyport.png" width="360"><br><sub>空港：今日 5 个会话、¥0.0124、预算用掉 0.2%</sub></td>
+</tr>
+<tr>
+<td><img src="docs/assets/panel-fuel.png" width="360"><br><sub>航油：¥0.0488 / ¥20.00，到线降级 v4-flash</sub></td>
+<td><img src="docs/assets/panel-blackbox.png" width="360"><br><sub>黑匣子：逐步成本，最贵一步 ¥0.0119</sub></td>
+</tr>
+<tr>
+<td><img src="docs/assets/panel-hangar.png" width="360"><br><sub>机库：54 文件 / 71.1KB 快照，附带回滚命令</sub></td>
+<td><b>实测记录</b><br><br>以上截图来自一次真实安装：DeepSeek Harness 0.2.3-alpha.3 的 web profile，元包 0.1.1，模型 DeepSeek-V4.1-Flash。安装步骤、验证结论与四个坑见 <a href="https://github.com/lingda-ai/dsh-desktop/blob/main/docs/verified-install.md">dsh-desktop/docs/verified-install.md</a>。</td>
+</tr>
+</table>
 
 ## 安装（一条命令）
 
