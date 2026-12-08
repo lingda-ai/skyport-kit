@@ -116,10 +116,10 @@ README 含本授权声明、包内 `package.json` 带名称与版本。
 
 装不上、想聊两句、要内测，都从这里进。
 
-- 微信搜一搜公众号 **「灵搭AI」**，关注后回复 **「群」** 拿入群方式。公众号码是静态码，不会过期。
+- 微信搜一搜公众号 **「林正深研」**（ID `linzhengview`），关注后回复 **「群」** 拿入群方式。公众号码是静态码，不会过期。
 - 用法问题请开 [Discussions](https://github.com/lingda-ai/dsh-desktop/discussions)，答案能被搜到。
 
-<img src="https://raw.githubusercontent.com/lingda-ai/dsh-desktop/main/docs/assets/wechat-official-account.png" width="200" alt="灵搭AI 公众号">
+<img src="https://raw.githubusercontent.com/lingda-ai/dsh-desktop/main/docs/assets/wechat-official-account.png" width="200" alt="林正深研 公众号">
 
 ## 许可
 
