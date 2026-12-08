@@ -16,6 +16,13 @@ DSH（DeepSeek Harness）机器侧单机面板合集。装在每台机器的 DSH
 | `packages/skyport` | `@lingda-ai/dsh-plugin-skyport` | 空港 | 把上面几块拼成一屏（壳） |
 | `packages/skyport-kit` | `@lingda-ai/dsh-plugin-skyport-kit` | 元包 | 一条命令装齐五个面板（bundle，不含业务代码） |
 
+## 装完长什么样
+
+![空港套件五个面板在 DSH Desktop 里的位置](docs/assets/panel-map.png)
+
+> 布局示意：左栏账本与航油，主区域空港驾驶舱，任务详情里是黑匣子，设置页是机库。真实渲染随版本与窗口宽度调整。
+> 真实渲染见 [账本仓库的实拍图](https://github.com/lingda-ai/dsh-plugin-ledger#readme)。
+
 ## 安装（一条命令）
 
 ```bash
