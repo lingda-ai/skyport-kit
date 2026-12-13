@@ -14,6 +14,7 @@
 import { createReplayStore, defaultReplayDir } from './lib/store.js'
 import { createProjector } from './lib/projector.js'
 import { loadRates, defaultPricingPath } from './lib/rates.js'
+import { rejectUntrusted } from './lib/admission.js'
 import { createApi, handleRequest, API_PREFIX } from './lib/route.js'
 
 export const name = '@lingda-ai/dsh-plugin-replay'
@@ -31,6 +32,7 @@ export const inject = []
 const SERVICE_KEY = 'replay'
 
 export function apply(ctx, config = {}) {
+  let connection = null
   const store = createReplayStore({
     dir: config.dir ?? defaultReplayDir(),
     maxSpans: config.maxSpans,
@@ -108,7 +110,10 @@ export function apply(ctx, config = {}) {
   const route = {
     kind: 'prefix',
     path: API_PREFIX,
-    handler: (req, res) => handleRequest(api, req, res),
+    handler: (req, res) => {
+      if (rejectUntrusted(req, res, connection)) return
+      return handleRequest(api, req, res)
+    },
   }
 
   const cleanup = () => {
@@ -126,8 +131,9 @@ export function apply(ctx, config = {}) {
    */
   try {
     if (typeof ctx.inject === 'function') {
-      ctx.inject(['webServer'], (inner) => {
+      ctx.inject(['webServer', 'connection?'], (inner) => {
         const webServer = inner.webServer ?? (typeof inner.get === 'function' ? inner.get('webServer') : null)
+        connection = inner.connection ?? (typeof inner.get === 'function' ? inner.get('connection') : null)
         if (!webServer || typeof webServer.register !== 'function') return
         if (typeof inner.effect === 'function') inner.effect(() => webServer.register(route))
         else webServer.register(route)

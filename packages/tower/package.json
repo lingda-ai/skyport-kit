@@ -1,6 +1,6 @@
 {
   "name": "dsh-plugin-tower",
-  "version": "0.12.6",
+  "version": "0.12.7",
   "description": "Tower: a local control tower for live agents in the right sidebar — goals, background jobs, schedules and the interventions they need.",
   "author": "LingDaAi (lingda-ai)",
   "repository": {
@@ -23,6 +23,7 @@
   "files": [
     "index.js",
     "client.js",
+    "lib",
     "cordis.patch.yml",
     "locale/*.json",
     "icon.svg",
@@ -80,9 +81,9 @@
       ]
     },
     "compatibility": {
-      "dsh": ">=0.2.2-rc.5 <0.3.0-0",
+      "dsh": ">=0.2.3 <0.3.0-0",
       "dshReleases": {
-        "0.2.2-rc.5": "compatible"
+        "0.2.3": "compatible"
       }
     }
   },

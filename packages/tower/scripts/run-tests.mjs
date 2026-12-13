@@ -45,8 +45,9 @@ console.log('# 沙箱测试：HOME=' + home + '  DSH_HOME=' + dshHome + '\n')
 for (const file of files) {
   const path = join(testsDir, file)
   try {
-    const out = execFileSync(process.execPath, [path], { env, encoding: 'utf8', timeout: 120000 })
-    const count = (out.match(/^ok  /gm) || []).length
+    const args = file.endsWith('.test.mjs') ? ['--test', path] : [path]
+    const out = execFileSync(process.execPath, args, { env, encoding: 'utf8', timeout: 120000 })
+    const count = (out.match(/^ok(?:\s{2}|\s\d+\s-)/gm) || []).length
     assertions += count
     console.log('ok   ' + file.padEnd(24) + count + ' 条')
   } catch (error) {

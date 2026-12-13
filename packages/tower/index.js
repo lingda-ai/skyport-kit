@@ -17,6 +17,7 @@ import { createHash } from 'node:crypto'
 import { userInfo, hostname, homedir } from 'node:os'
 import { mkdirSync, appendFileSync, readFileSync, writeFileSync, statSync, readdirSync, renameSync, existsSync } from 'node:fs'
 import { join, resolve } from 'node:path'
+import { rejectUntrusted } from './lib/admission.js'
 
 const API_PREFIX = '/dsh-tower/api'
 
@@ -1767,6 +1768,7 @@ async function handleRequest(ctx, req, res) {
 }
 
 export function apply(ctx) {
+  let connection = null
   // 根 ctx 订阅：宿主的 agent 作用域会过滤事件，挂 agent 内就收不到别的会话。
   try {
     ctx.on('session/event', (session, event) => {
@@ -1783,7 +1785,18 @@ export function apply(ctx) {
   const route = {
     kind: 'prefix',
     path: API_PREFIX,
-    handler: (req, res) => handleRequest(ctx, req, res),
+    handler: (req, res) => {
+      if (rejectUntrusted(req, res, connection)) return
+      return handleRequest(ctx, req, res)
+    },
+  }
+
+  try {
+    ctx.inject(['connection?'], (inner) => {
+      connection = inner.connection ?? (typeof inner.get === 'function' ? inner.get('connection') : null)
+    })
+  } catch {
+    /* 旧宿主没有 connection：保持原行为 */
   }
 
   ctx.effect(() => ctx.webServer.register(route))
