@@ -1,6 +1,6 @@
 {
   "name": "@lingda-ai/dsh-plugin-skyport-kit",
-  "version": "0.1.8",
+  "version": "0.1.9",
   "description": "空港套件：一条命令装齐五个面板（空港 / 黑匣子 / 航油 / 机库 / 账本）",
   "license": "Apache-2.0",
   "repository": {
@@ -20,11 +20,12 @@
       "patch": "./cordis.patch.yml"
     },
     "compatibility": {
-      "dsh": ">=0.2.2-rc.5 <0.3.0-0 || >=0.3.0-0 <0.4.0-0",
+      "dsh": ">=0.2.2-rc.5 <0.2.3-0 || >=0.2.3-0 <0.2.4-0 || >=0.3.0-0 <0.3.1-0 || >=0.3.1-0 <0.4.0-0",
       "dshReleases": {
         "0.2.2-rc.5": "compatible",
         "0.3.0-rc.1": "compatible",
-        "0.3.0-rc.2": "compatible"
+        "0.3.0-rc.2": "compatible",
+        "0.2.3-alpha.4": "compatible"
       }
     }
   },
@@ -39,13 +40,13 @@
   ],
   "engines": {
     "node": ">=22.6",
-    "dsh": ">=0.2.2-rc.5 <0.3.0-0 || >=0.3.0-0 <0.4.0-0"
+    "dsh": ">=0.2.2-rc.5 <0.2.3-0 || >=0.2.3-0 <0.2.4-0 || >=0.3.0-0 <0.3.1-0 || >=0.3.1-0 <0.4.0-0"
   },
   "dependencies": {
-    "@lingda-ai/dsh-plugin-ledger": "0.1.40",
-    "@lingda-ai/dsh-plugin-quota": "0.1.21",
-    "@lingda-ai/dsh-plugin-replay": "0.1.20",
-    "@lingda-ai/dsh-plugin-skyport": "0.2.4",
-    "@lingda-ai/dsh-plugin-vault": "0.1.17"
+    "@lingda-ai/dsh-plugin-ledger": "0.1.41",
+    "@lingda-ai/dsh-plugin-quota": "0.1.22",
+    "@lingda-ai/dsh-plugin-replay": "0.1.21",
+    "@lingda-ai/dsh-plugin-skyport": "0.2.5",
+    "@lingda-ai/dsh-plugin-vault": "0.1.18"
   }
 }
