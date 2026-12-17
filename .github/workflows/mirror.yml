@@ -5,12 +5,10 @@ name: mirror
 # 核对 npm 版本时永远对得上。镜像仓不要手改，改了会在下次同步被覆盖。
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'packages/**'
-      - 'pnpm-workspace.yaml'
-      - '.github/workflows/mirror.yml'
+  # 暂停 push 自动同步：合仓 packages/* 仍是旧快照（ledger 0.1.37 / skyport 0.2.1 …），
+  # 而六个镜像仓已作为独立源码仓继续演进到 0.1.43 / 0.2.6。
+  # 此时若自动同步，会把旧代码推回镜像仓、覆盖线上版本。
+  # 待把镜像仓的最新代码回灌进合仓、版本对齐后，再把 push 触发打开。
   workflow_dispatch:
 
 jobs:

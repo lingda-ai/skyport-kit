@@ -81,16 +81,19 @@ test('每个包的 repository 指回自己的镜像仓（hub 按此绑定 npm �
     }
 })
 
-test('catalog 摘要不超过 200 字符、分类在允许集合内', () => {
-    const allowed = new Set(['tool', 'provider', 'ui', 'workflow', 'integration', 'theme', 'other'])
+test('catalog 摘要不超过 200 字符、分类在 dsh-plugin.org 词表内', () => {
+    // 词表以 dsh-plugin.org 为准（站点索引里出现的全部 11 个值），不是 shop 的 ui/tool。
+    const allowed = new Set([
+        'interface', 'session', 'memory', 'tools', 'agent',
+        'workflow', 'integration', 'model', 'dev', 'knowledge', 'fun',
+    ])
     for (const p of ['tower', 'ledger', 'replay', 'quota', 'vault', 'skyport']) {
         const catalog = JSON.parse(read(`packages/${p}/package.json`)).dsh?.catalog || {}
         const en = catalog.summary?.en || ''
         assert.ok(en.length > 0, `${p} 缺 summary.en，市场会判 no-summary`)
         assert.ok(en.length <= 200, `${p} 的 summary.en 有 ${en.length} 字符，市场硬上限 200（超了判 invalid-catalog）`)
-        assert.ok(allowed.has(catalog.category), `${p} 的 category=${catalog.category} 不在允许集合内`)
-        assert.notEqual(catalog.category, 'other',
-            `${p} 落进「其他」分类就没法按分类被搜到；市场七个类里挑最接近的一个，别偷懒填 other`)
+        assert.ok(allowed.has(catalog.category),
+            `${p} 的 category=${catalog.category} 不在 dsh-plugin.org 词表内（用 ui/tool 这类 shop 词会被站点改判）`)
         const zh = catalog.summary?.zh || ''
         assert.ok(zh.length > 0 && zh.length <= 200, `${p} 的 summary.zh 长度 ${zh.length} 超限或缺席`)
     }

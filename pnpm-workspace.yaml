@@ -1,2 +1,5 @@
 packages:
   - packages/*
+# 灵搭包发版当天就要在 CI/本地装到，绕开 pnpm 的最小发布年龄窗口。
+# 依赖面只有 @deepseek-ai/*、@lingda-ai/* 与 react 工具链，风险可控。
+minimumReleaseAge: 0

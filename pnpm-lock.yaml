@@ -18,7 +18,7 @@ importers:
         specifier: '*'
         version: 4.1.0
       '@deepseek-ai/dsh-llm':
-        specifier: '*'
+        specifier: '>=0.0.1-0'
         version: 0.0.1-rc.1(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/dsh-attachment@0.0.1-rc.1(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/dsh-brand@0.0.1-rc.1(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/dsh-invariants@0.0.1-rc.1(@deepseek-ai/cordis@4.1.0)))(@deepseek-ai/dsh-invariants@0.0.1-rc.1(@deepseek-ai/cordis@4.1.0)))(@deepseek-ai/dsh-brand@0.0.1-rc.1(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/dsh-invariants@0.0.1-rc.1(@deepseek-ai/cordis@4.1.0)))(@deepseek-ai/dsh-invariants@0.0.1-rc.1(@deepseek-ai/cordis@4.1.0))(@deepseek-ai/dsh-timeout@0.0.1-rc.1(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/dsh-invariants@0.0.1-rc.1(@deepseek-ai/cordis@4.1.0)))
     devDependencies:
       react:
@@ -37,20 +37,20 @@ importers:
   packages/skyport-kit:
     dependencies:
       '@lingda-ai/dsh-plugin-ledger':
-        specifier: workspace:^
-        version: link:../ledger
+        specifier: 0.1.43
+        version: 0.1.43(@deepseek-ai/cordis@4.1.0)
       '@lingda-ai/dsh-plugin-quota':
-        specifier: workspace:^
-        version: link:../quota
+        specifier: 0.1.22
+        version: 0.1.22
       '@lingda-ai/dsh-plugin-replay':
-        specifier: workspace:^
-        version: link:../replay
+        specifier: 0.1.21
+        version: 0.1.21
       '@lingda-ai/dsh-plugin-skyport':
-        specifier: workspace:^
-        version: link:../skyport
+        specifier: 0.2.6
+        version: 0.2.6
       '@lingda-ai/dsh-plugin-vault':
-        specifier: workspace:^
-        version: link:../vault
+        specifier: 0.1.18
+        version: 0.1.18
 
   packages/tower: {}
 
@@ -176,6 +176,33 @@ packages:
     peerDependenciesMeta:
       '@types/node':
         optional: true
+
+  '@lingda-ai/dsh-plugin-ledger@0.1.43':
+    resolution: {integrity: sha512-moJ4OPu2VISAMwNLMBgffeJpFyFuuKY51yUqZdrEdHW5+rSJ6zP7xBA3Wp3onFMc9hLJF3VuBzc+PkUYZ3VerA==}
+    engines: {dsh: '>=0.2.2-rc.5 <0.2.3-0 || >=0.2.3-0 <0.2.4-0 || >=0.3.0-0 <0.3.1-0 || >=0.3.1-0 <0.4.0-0', node: '>=22.6'}
+    peerDependencies:
+      '@deepseek-ai/cordis': '*'
+      '@deepseek-ai/dsh-llm': '*'
+    peerDependenciesMeta:
+      '@deepseek-ai/dsh-llm':
+        optional: true
+
+  '@lingda-ai/dsh-plugin-quota@0.1.22':
+    resolution: {integrity: sha512-O7MrE9tKigqAqcuiMZXtx3heL+Atxj5qmwG1kxp/oCb9O6lrBDcG7reywKrzPm061GizT5Jtw1lXNw8s7QfxMg==}
+    engines: {dsh: '>=0.2.2-rc.5 <0.2.3-0 || >=0.2.3-0 <0.2.4-0 || >=0.3.0-0 <0.3.1-0 || >=0.3.1-0 <0.4.0-0', node: '>=22.6'}
+
+  '@lingda-ai/dsh-plugin-replay@0.1.21':
+    resolution: {integrity: sha512-2kt39BYOib6yueNA5ciWRVw6RSiKt4dZRrhYc3Mvj3gHrvJ6rWVmpqMGhFHJBpZxeylT3BO9lCdKz89CTVSaGg==}
+    engines: {dsh: '>=0.2.2-rc.5 <0.2.3-0 || >=0.2.3-0 <0.2.4-0 || >=0.3.0-0 <0.3.1-0 || >=0.3.1-0 <0.4.0-0', node: '>=22.6'}
+
+  '@lingda-ai/dsh-plugin-skyport@0.2.6':
+    resolution: {integrity: sha512-fI+4z+O/v0a59Yrvjrjh2eP+FceQZ+MoR2Q1mf8jPBp5k1Ha4ZPZJvK184SYFkGgz79rJcD/onVgSlTRIVNWLA==}
+    engines: {dsh: '>=0.2.2-rc.5 <0.2.3-0 || >=0.2.3-0 <0.2.4-0 || >=0.3.0-0 <0.3.1-0 || >=0.3.1-0 <0.4.0-0', node: '>=22.6'}
+
+  '@lingda-ai/dsh-plugin-vault@0.1.18':
+    resolution: {integrity: sha512-H8/luqBJ7YTB+HRm4xH5tKyJiabl6J/TPeZ5GnPW3L+rmwVtwrc2ucc53ly7WR8hwUIbt85HOJ8GKk2mBcP0AQ==}
+    engines: {dsh: '>=0.2.2-rc.5 <0.2.3-0 || >=0.2.3-0 <0.2.4-0 || >=0.3.0-0 <0.3.1-0 || >=0.3.1-0 <0.4.0-0', node: '>=22.6'}
+    hasBin: true
 
   '@manypkg/find-root@1.1.0':
     resolution: {integrity: sha512-mki5uBvhHzO8kYYix/WRy2WX8S3B5wdVSc9D6KcU5lQNglP2yt58/VfLuAK49glRXChosY8ap2oJ1qgma3GUVA==}
@@ -695,6 +722,18 @@ snapshots:
     dependencies:
       chardet: 2.2.0
       iconv-lite: 0.7.3
+
+  '@lingda-ai/dsh-plugin-ledger@0.1.43(@deepseek-ai/cordis@4.1.0)':
+    dependencies:
+      '@deepseek-ai/cordis': 4.1.0
+
+  '@lingda-ai/dsh-plugin-quota@0.1.22': {}
+
+  '@lingda-ai/dsh-plugin-replay@0.1.21': {}
+
+  '@lingda-ai/dsh-plugin-skyport@0.2.6': {}
+
+  '@lingda-ai/dsh-plugin-vault@0.1.18': {}
 
   '@manypkg/find-root@1.1.0':
     dependencies:

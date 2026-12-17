@@ -1,6 +1,6 @@
 {
   "name": "@lingda-ai/dsh-plugin-skyport-kit",
-  "version": "0.1.10",
+  "version": "0.1.11",
   "description": "空港套件：一条命令装齐五个面板（空港 / 黑匣子 / 航油 / 机库 / 账本）",
   "license": "Apache-2.0",
   "repository": {
@@ -27,6 +27,17 @@
         "0.3.0-rc.2": "compatible",
         "0.2.3-alpha.4": "compatible"
       }
+    },
+    "catalog": {
+      "category": "interface",
+      "summary": {
+        "en": "One install for all five panes: Skyport, Black Box, Fuel, Hangar and Ledger — spend, replay, budget, backup and cost in one sidebar suite.",
+        "zh": "一条命令装齐五个侧栏面板：空港 / 黑匣子 / 航油 / 机库 / 账本，覆盖花费、回放、预算、备份与会话成本。"
+      },
+      "capabilities": [
+        "bundle",
+        "dsh-client-ui-sidebar-right"
+      ]
     }
   },
   "exports": {
@@ -47,10 +58,10 @@
     "dsh": ">=0.2.2-rc.5 <0.2.3-0 || >=0.2.3-0 <0.2.4-0 || >=0.3.0-0 <0.3.1-0 || >=0.3.1-0 <0.4.0-0"
   },
   "dependencies": {
-    "@lingda-ai/dsh-plugin-ledger": "0.1.42",
+    "@lingda-ai/dsh-plugin-ledger": "0.1.43",
     "@lingda-ai/dsh-plugin-quota": "0.1.22",
     "@lingda-ai/dsh-plugin-replay": "0.1.21",
-    "@lingda-ai/dsh-plugin-skyport": "0.2.5",
+    "@lingda-ai/dsh-plugin-skyport": "0.2.6",
     "@lingda-ai/dsh-plugin-vault": "0.1.18"
   }
 }

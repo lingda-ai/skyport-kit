@@ -56,7 +56,7 @@
       "platform": "web"
     },
     "catalog": {
-      "category": "ui",
+      "category": "interface",
       "summary": {
         "en": "Session cost ledger (Ledger): a right-sidebar meter for what a session cost and where it went — tokens, spend and cache-hit rate per turn, plus a budget guard.",
         "zh": "会话成本账本（Ledger）：右侧栏实时显示本次会话花了多少、花在哪一步，给出每轮 token、费用与缓存命中率，并带预算守卫。"
@@ -84,7 +84,7 @@
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "*",
-    "@deepseek-ai/dsh-llm": "*"
+    "@deepseek-ai/dsh-llm": ">=0.0.1-0"
   },
   "peerDependenciesMeta": {
     "@deepseek-ai/dsh-llm": {

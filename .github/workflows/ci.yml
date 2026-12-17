@@ -10,6 +10,11 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: '22' }
       - run: corepack enable
-      - run: pnpm install --frozen-lockfile || pnpm install
+      - name: 安装依赖（锁文件过期时降级，不让依赖解析挡住测试）
+        run: |
+          pnpm install --frozen-lockfile || {
+            echo '::warning::pnpm-lock.yaml 与 package.json 不一致，已用 --no-frozen-lockfile 继续；请提交更新后的锁文件'
+            pnpm install --no-frozen-lockfile
+          }
       - run: node --test test/contract.test.mjs
       - run: pnpm -r --if-present test
