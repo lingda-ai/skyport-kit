@@ -3,8 +3,9 @@
 DSH（DeepSeek Harness）机器侧单机面板合集。装在每台机器的 DSH 上，在没有中心服务的情况下
 也能看见"这台机器花了多少钱、每一步花在哪、还剩多少额度、最近有没有备份"。
 
-本仓是 **6 个包的合仓（monorepo）**，2026-11-30 由 6 个独立仓合并而来，历史以 subtree 方式保留。
-对外包名与 npm 发布方式不变。
+本仓最初是 6 个包的合仓（monorepo，2026-11-30 由 6 个独立仓合并而来）。
+自 **2026-12-18** 起源码归口改回各自独立仓：本仓现在只维护元包 `@lingda-ai/dsh-plugin-skyport-kit`（`packages/skyport-kit`），
+其余六个包的源码、Issue、测试与发版都在各自仓库进行（见下方「源码归属」）。对外包名与 npm 发布方式不变。
 
 | 目录 | 包 | 中文名 | 职责 |
 |---|---|---|---|
@@ -15,6 +16,20 @@ DSH（DeepSeek Harness）机器侧单机面板合集。装在每台机器的 DSH
 | `packages/vault` | `@lingda-ai/dsh-plugin-vault` | 机库 | 备份与恢复 |
 | `packages/skyport` | `@lingda-ai/dsh-plugin-skyport` | 空港 | 把上面几块拼成一屏（壳） |
 | `packages/skyport-kit` | `@lingda-ai/dsh-plugin-skyport-kit` | 元包 | 一条命令装齐五个面板（bundle，不含业务代码） |
+
+## 源码归属（2026-12-18 起）
+
+| 包 | 源码所在 | 本仓 `packages/*` 下的目录 |
+|---|---|---|
+| `@lingda-ai/dsh-plugin-skyport-kit`（元包） | **本仓** `packages/skyport-kit` | 现行代码，在这里维护和发版 |
+| `dsh-plugin-tower` | [lingda-ai/dsh-plugin-tower](https://github.com/lingda-ai/dsh-plugin-tower) | 旧快照，不再更新 |
+| `@lingda-ai/dsh-plugin-ledger` | [lingda-ai/dsh-plugin-ledger](https://github.com/lingda-ai/dsh-plugin-ledger) | 旧快照，不再更新 |
+| `@lingda-ai/dsh-plugin-replay` | [lingda-ai/dsh-plugin-replay](https://github.com/lingda-ai/dsh-plugin-replay) | 旧快照，不再更新 |
+| `@lingda-ai/dsh-plugin-quota` | [lingda-ai/dsh-plugin-quota](https://github.com/lingda-ai/dsh-plugin-quota) | 旧快照，不再更新 |
+| `@lingda-ai/dsh-plugin-vault` | [lingda-ai/dsh-plugin-vault](https://github.com/lingda-ai/dsh-plugin-vault) | 旧快照，不再更新 |
+| `@lingda-ai/dsh-plugin-skyport` | [lingda-ai/dsh-plugin-skyport](https://github.com/lingda-ai/dsh-plugin-skyport) | 旧快照，不再更新 |
+
+原来的 `mirror.yml`（把 `packages/*` 同步到六个独立仓）已删除：六个独立仓早已是事实上的源码仓（版本领先合仓 4~8 个 patch，且带有合仓没有的 locale/icon 等文件），再同步会把旧代码推回单仓、覆盖已发布版本。以后改哪个面板包就去对应单仓，不要改本仓的旧快照。
 
 ## 装完长什么样
 
@@ -93,17 +108,18 @@ DSH 插件市场（dsh-plugin.org）在把 npm 包绑定到仓库时，只认 `r
 例外是元包 `@lingda-ai/dsh-plugin-skyport-kit`：它本身没有业务代码，只有 `cordis.patch.yml` 装配表，
 所以 `repository` 老实指回本合仓（`lingda-ai/skyport-kit`），不做单仓映射。
 
-所以：**开发、测试、发版都在本仓**，`repository` 只是市场入口的地址；真实源码位置写在
-`homepage`（指向本仓对应目录）和各单仓 README 顶部的「已合仓」横幅里。
+所以：元包在本仓维护和发布；六个面板包在各自独立仓维护和发布，`repository` 始终指回对应的独立仓，市场才能完成绑定。
 
 ## 开发
 
 ```bash
+# 以下只对元包（packages/skyport-kit）与本仓 CI 适用
 pnpm install
-pnpm test                 # 各包 node:test
-node --test test/contract.test.mjs   # 跨包契约
-pnpm changeset            # 版本与发布
+node --test test/contract.test.mjs   # 元包与依赖声明的契约校验（CI 运行）
+pnpm -r --if-present test            # 各包现有测试；旧快照目录仅供参考
 ```
+
+六个面板包的开发、测试与发版请到各自独立仓进行。
 
 ## 收录授权
 
