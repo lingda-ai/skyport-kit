@@ -37,20 +37,20 @@ importers:
   packages/skyport-kit:
     dependencies:
       '@lingda-ai/dsh-plugin-ledger':
-        specifier: 0.1.43
-        version: 0.1.43(@deepseek-ai/cordis@4.1.0)
+        specifier: 0.1.44
+        version: 0.1.44(@deepseek-ai/cordis@4.1.0)
       '@lingda-ai/dsh-plugin-quota':
-        specifier: 0.1.22
-        version: 0.1.22
+        specifier: 0.1.23
+        version: 0.1.23
       '@lingda-ai/dsh-plugin-replay':
         specifier: 0.1.21
         version: 0.1.21
       '@lingda-ai/dsh-plugin-skyport':
-        specifier: 0.2.6
-        version: 0.2.6
+        specifier: 0.2.7
+        version: 0.2.7
       '@lingda-ai/dsh-plugin-vault':
-        specifier: 0.1.18
-        version: 0.1.18
+        specifier: 0.1.19
+        version: 0.1.19
 
   packages/tower: {}
 
@@ -177,8 +177,8 @@ packages:
       '@types/node':
         optional: true
 
-  '@lingda-ai/dsh-plugin-ledger@0.1.43':
-    resolution: {integrity: sha512-moJ4OPu2VISAMwNLMBgffeJpFyFuuKY51yUqZdrEdHW5+rSJ6zP7xBA3Wp3onFMc9hLJF3VuBzc+PkUYZ3VerA==}
+  '@lingda-ai/dsh-plugin-ledger@0.1.44':
+    resolution: {integrity: sha512-EQTT16+x4BZn1kjW9Vc8U8SsxTMYlpr4V5tAd7NwCkqgTz42+fSzd7qtvyuoXFaDR74NhozNloZ3on66q/a9Zg==}
     engines: {dsh: '>=0.2.2-rc.5 <0.2.3-0 || >=0.2.3-0 <0.2.4-0 || >=0.3.0-0 <0.3.1-0 || >=0.3.1-0 <0.4.0-0', node: '>=22.6'}
     peerDependencies:
       '@deepseek-ai/cordis': '*'
@@ -187,20 +187,20 @@ packages:
       '@deepseek-ai/dsh-llm':
         optional: true
 
-  '@lingda-ai/dsh-plugin-quota@0.1.22':
-    resolution: {integrity: sha512-O7MrE9tKigqAqcuiMZXtx3heL+Atxj5qmwG1kxp/oCb9O6lrBDcG7reywKrzPm061GizT5Jtw1lXNw8s7QfxMg==}
+  '@lingda-ai/dsh-plugin-quota@0.1.23':
+    resolution: {integrity: sha512-GrRURIMr0Kp7F0Ak0YP3tYTl3Pn1egVZi6Q+RZe0YEOYVY/hkHOBFnsHQq0sYduw84NSsv3r640DZKBVPlSdvg==}
     engines: {dsh: '>=0.2.2-rc.5 <0.2.3-0 || >=0.2.3-0 <0.2.4-0 || >=0.3.0-0 <0.3.1-0 || >=0.3.1-0 <0.4.0-0', node: '>=22.6'}
 
   '@lingda-ai/dsh-plugin-replay@0.1.21':
     resolution: {integrity: sha512-2kt39BYOib6yueNA5ciWRVw6RSiKt4dZRrhYc3Mvj3gHrvJ6rWVmpqMGhFHJBpZxeylT3BO9lCdKz89CTVSaGg==}
     engines: {dsh: '>=0.2.2-rc.5 <0.2.3-0 || >=0.2.3-0 <0.2.4-0 || >=0.3.0-0 <0.3.1-0 || >=0.3.1-0 <0.4.0-0', node: '>=22.6'}
 
-  '@lingda-ai/dsh-plugin-skyport@0.2.6':
-    resolution: {integrity: sha512-fI+4z+O/v0a59Yrvjrjh2eP+FceQZ+MoR2Q1mf8jPBp5k1Ha4ZPZJvK184SYFkGgz79rJcD/onVgSlTRIVNWLA==}
+  '@lingda-ai/dsh-plugin-skyport@0.2.7':
+    resolution: {integrity: sha512-OXAZRW3MJTTyju+NTLq2pNPhXIVYMtGHKcWjiAPEeQLaCbqyS+aH7fKSDhjt6YCHRp8AQhoNprwvF8jK3YFF8A==}
     engines: {dsh: '>=0.2.2-rc.5 <0.2.3-0 || >=0.2.3-0 <0.2.4-0 || >=0.3.0-0 <0.3.1-0 || >=0.3.1-0 <0.4.0-0', node: '>=22.6'}
 
-  '@lingda-ai/dsh-plugin-vault@0.1.18':
-    resolution: {integrity: sha512-H8/luqBJ7YTB+HRm4xH5tKyJiabl6J/TPeZ5GnPW3L+rmwVtwrc2ucc53ly7WR8hwUIbt85HOJ8GKk2mBcP0AQ==}
+  '@lingda-ai/dsh-plugin-vault@0.1.19':
+    resolution: {integrity: sha512-BgB8jkbZ5u2Xj8a/3Cwez8Ze6UiQ0/71LF8VnbAAbm8V3fZuYLSLuibYnCuSUDzLOPqDCDnB9oaUsP/iJBXqJg==}
     engines: {dsh: '>=0.2.2-rc.5 <0.2.3-0 || >=0.2.3-0 <0.2.4-0 || >=0.3.0-0 <0.3.1-0 || >=0.3.1-0 <0.4.0-0', node: '>=22.6'}
     hasBin: true
 
@@ -723,17 +723,17 @@ snapshots:
       chardet: 2.2.0
       iconv-lite: 0.7.3
 
-  '@lingda-ai/dsh-plugin-ledger@0.1.43(@deepseek-ai/cordis@4.1.0)':
+  '@lingda-ai/dsh-plugin-ledger@0.1.44(@deepseek-ai/cordis@4.1.0)':
     dependencies:
       '@deepseek-ai/cordis': 4.1.0
 
-  '@lingda-ai/dsh-plugin-quota@0.1.22': {}
+  '@lingda-ai/dsh-plugin-quota@0.1.23': {}
 
   '@lingda-ai/dsh-plugin-replay@0.1.21': {}
 
-  '@lingda-ai/dsh-plugin-skyport@0.2.6': {}
+  '@lingda-ai/dsh-plugin-skyport@0.2.7': {}
 
-  '@lingda-ai/dsh-plugin-vault@0.1.18': {}
+  '@lingda-ai/dsh-plugin-vault@0.1.19': {}
 
   '@manypkg/find-root@1.1.0':
     dependencies:
