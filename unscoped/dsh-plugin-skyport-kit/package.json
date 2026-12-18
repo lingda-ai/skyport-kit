@@ -1,0 +1,65 @@
+{
+  "name": "dsh-plugin-skyport-kit",
+  "version": "0.1.12",
+  "description": "无 scope 安装名：空港套件元包（依赖 @lingda-ai/dsh-plugin-skyport-kit）。",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lingda-ai/dsh-plugin-skyport-kit.git"
+  },
+  "homepage": "https://github.com/lingda-ai/dsh-plugin-skyport-kit#readme",
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "skyport",
+    "observability",
+    "cost",
+    "alias"
+  ],
+  "engines": {
+    "node": ">=22.6",
+    "dsh": ">=0.2.2-rc.5 <0.2.3-0 || >=0.2.3-0 <0.2.4-0 || >=0.3.0-0 <0.3.1-0 || >=0.3.1-0 <0.4.0-0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "compatibility": {
+      "dsh": ">=0.2.2-rc.5 <0.2.3-0 || >=0.2.3-0 <0.2.4-0 || >=0.3.0-0 <0.3.1-0 || >=0.3.1-0 <0.4.0-0",
+      "dshReleases": {
+        "0.2.2-rc.5": "compatible",
+        "0.3.0-rc.1": "compatible",
+        "0.3.0-rc.2": "compatible",
+        "0.2.3-alpha.4": "compatible"
+      }
+    },
+    "catalog": {
+      "category": "interface",
+      "summary": {
+        "en": "One install for all five panes: Skyport, Black Box, Fuel, Hangar and Ledger — spend, replay, budget, backup and cost in one sidebar suite.",
+        "zh": "一条命令装齐五个侧栏面板：空港 / 黑匣子 / 航油 / 机库 / 账本，覆盖花费、回放、预算、备份与会话成本。"
+      },
+      "capabilities": [
+        "bundle",
+        "dsh-client-ui-sidebar-right"
+      ]
+    }
+  },
+  "exports": {
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "dependencies": {
+    "@lingda-ai/dsh-plugin-skyport-kit": "^0.1.12",
+    "@lingda-ai/dsh-plugin-ledger": "^0.1.44"
+  }
+}
